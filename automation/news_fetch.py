@@ -58,5 +58,5 @@ for pub,h,src,link,title,desc,loc in items[:a.max]:
     else: e.update({'n':base+len(out),'agency':src})
     out.append(e); seen.add(h)
 json.dump(out,open(a.out,'w',encoding='utf8'),ensure_ascii=False,indent=1)
-if not a.no_mark: json.dump(sorted(seen)[-5000:],open(seen_p,'w'))
+if not a.no_mark: os.makedirs(os.path.dirname(seen_p),exist_ok=True); json.dump(sorted(seen)[-5000:],open(seen_p,'w'))
 print(f'{a.paper}: {len(out)}건')
