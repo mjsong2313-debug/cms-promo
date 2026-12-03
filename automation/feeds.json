@@ -1,0 +1,4 @@
+{"feeds":[
+ {"name":"뉴스와이어","url":"https://api.newswire.co.kr/rss/all","verified":true},
+ {"name":"정책브리핑 보도자료","url":"https://www.korea.kr/rss/pressrelease.xml","verified":false}
+]}

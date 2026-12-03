@@ -1,0 +1,39 @@
+name: daily-news
+on:
+  schedule:
+    - cron: '23 1 * * *'   # 10:23 KST 오전분
+    - cron: '47 6 * * *'   # 15:47 KST 오후분
+  workflow_dispatch:
+    inputs: {slot: {description: am 또는 pm, default: am}}
+concurrency: {group: daily-news, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4          # 명주일보 CMS (비공개 저장소: 시크릿 HG_REPO_TOKEN 필요)
+        with: {repository: mjsong2313-debug/hangyeol-ilbo-site, ref: press-mail-skin, token: '${{ secrets.HG_REPO_TOKEN }}', path: hg}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: pip install -q trafilatura
+      - name: 기사 수집·게재
+        env:
+          SLOT: ${{ github.event.inputs.slot || (github.event.schedule == '23 1 * * *' && 'am' || 'pm') }}
+          SUMMARY_API_URL: ${{ secrets.SUMMARY_API_URL }}
+          SUMMARY_API_KEY: ${{ secrets.SUMMARY_API_KEY }}
+          SUMMARY_MODEL: ${{ secrets.SUMMARY_MODEL }}
+        run: |
+          python automation/news_fetch.py songan   --max 5 --slot $SLOT --out /tmp/songan.json
+          python automation/news_fetch.py myeongju --max 4 --slot $SLOT --out /tmp/myeongju.json
+          [ "$(python -c "import json;print(len(json.load(open('/tmp/songan.json'))))")" != "0" ] && python automation/songan_add.py songan-demo /tmp/songan.json
+          [ "$(python -c "import json;print(len(json.load(open('/tmp/myeongju.json'))))")" != "0" ] && \
+            (cd hg && SITE_PUBLISH_OUT=$GITHUB_WORKSPACE/hangyeol-demo node --disable-warning=ExperimentalWarning scripts/daily-publish.js /tmp/myeongju.json)
+          true
+      - name: 커밋·푸시
+        run: |
+          git config user.name "news-bot"; git config user.email "bot@users.noreply.github.com"
+          git add songan-demo hangyeol-demo automation/state
+          git diff --cached --quiet || (git commit -qm "자동 게재 $(date -u +%F) $SLOT" && git push)
