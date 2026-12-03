@@ -12,7 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4          # 명주일보 CMS (비공개 저장소: 시크릿 HG_REPO_TOKEN 필요)
+      - id: hg
+        continue-on-error: true
+        uses: actions/checkout@v4          # 명주일보 CMS (비공개 저장소: 시크릿 HG_REPO_TOKEN 필요)
         with: {repository: mjsong2313-debug/hangyeol-ilbo-site, ref: press-mail-skin, token: '${{ secrets.HG_REPO_TOKEN }}', path: hg}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
@@ -29,7 +31,7 @@ jobs:
           python automation/news_fetch.py songan   --max 5 --slot $SLOT --out /tmp/songan.json
           python automation/news_fetch.py myeongju --max 4 --slot $SLOT --out /tmp/myeongju.json
           [ "$(python -c "import json;print(len(json.load(open('/tmp/songan.json'))))")" != "0" ] && python automation/songan_add.py songan-demo /tmp/songan.json
-          [ "$(python -c "import json;print(len(json.load(open('/tmp/myeongju.json'))))")" != "0" ] && \
+          [ -d hg ] && [ "$(python -c "import json;print(len(json.load(open('/tmp/myeongju.json'))))")" != "0" ] && \
             (cd hg && SITE_PUBLISH_OUT=$GITHUB_WORKSPACE/hangyeol-demo node --disable-warning=ExperimentalWarning scripts/daily-publish.js /tmp/myeongju.json)
           true
       - name: 커밋·푸시
