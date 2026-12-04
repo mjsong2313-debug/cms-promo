@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""송안일보 rss.xml·sitemap.xml 생성 + 루트 절대경로 링크를 상대경로로 정리. 사용: songan_feeds.py <songan-demo 폴더>"""
+import sys, os, re, glob, html, datetime
+D = sys.argv[1].rstrip('/')
+BASE = 'https://mjsong2313-debug.github.io/cms-promo/songan-demo'
+E = html.escape
+# 1) 링크 정리 (루트 절대경로 → 상대경로)
+for f in glob.glob(f'{D}/**/*.html', recursive=True):
+    depth = os.path.relpath(f, D).count(os.sep)
+    pre = '../' * depth
+    s = open(f, encoding='utf8').read(); o = s
+    s = re.sub(r'<link rel="manifest" href="/manifest.webmanifest">\n?', '', s)
+    s = s.replace('href="/rss.xml"', f'href="{pre}rss.xml"').replace('href="/sitemap"', f'href="{pre}sitemap.xml"').replace('href="/ads-inquiry"', f'href="{pre}contact.html"')
+    if s != o: open(f, 'w', encoding='utf8').write(s)
+# 2) 기사 목록
+arts = []
+for f in glob.glob(f'{D}/article/*.html'):
+    s = open(f, encoding='utf8').read()
+    n = os.path.basename(f)[:-5]
+    t = re.search(r'<h1>(.*?)</h1>', s, re.S); d = re.search(r'<meta name="description" content="(.*?)"', s)
+    p = re.search(r'"datePublished":"([^"]+)"', s)
+    if t and p: arts.append((p.group(1), n, re.sub('<.*?>', '', t.group(1)).strip(), html.unescape(d.group(1)) if d else ''))
+arts.sort(reverse=True)
+def rfc(iso): return datetime.datetime.fromisoformat(iso).strftime('%a, %d %b %Y %H:%M:%S %z')
+items = ''.join(f'<item><title>{E(t)}</title><link>{BASE}/article/{n}.html</link><guid>{BASE}/article/{n}.html</guid><pubDate>{rfc(p)}</pubDate><description>{E(d)}</description></item>' for p, n, t, d in arts[:30])
+open(f'{D}/rss.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>송안일보</title><link>{BASE}/</link><description>송안일보 최신 기사</description><language>ko</language>{items}</channel></rss>')
+pages = ['index.html', 'about.html', 'contact.html', 'corrections.html', 'editorial-policy.html', 'ethics.html', 'privacy.html', 'reader-committee.html', 'youth.html', 'region.html'] + [os.path.relpath(x, D) for x in sorted(glob.glob(f'{D}/section/*.html'))]
+urls = ''.join(f'<url><loc>{BASE}/{x if x != "index.html" else ""}</loc></url>' for x in pages if os.path.exists(f'{D}/{x}'))
+urls += ''.join(f'<url><loc>{BASE}/article/{n}.html</loc><lastmod>{p[:10]}</lastmod></url>' for p, n, t, d in arts)
+open(f'{D}/sitemap.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
+print('feeds ok: articles', len(arts))

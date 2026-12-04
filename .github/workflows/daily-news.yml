@@ -31,9 +31,12 @@ jobs:
           python automation/news_fetch.py songan   --max 5 --slot $SLOT --out /tmp/songan.json
           python automation/news_fetch.py myeongju --max 4 --slot $SLOT --out /tmp/myeongju.json
           [ "$(python -c "import json;print(len(json.load(open('/tmp/songan.json'))))")" != "0" ] && python automation/songan_add.py songan-demo /tmp/songan.json
+          python automation/songan_feeds.py songan-demo
           [ -d hg ] && [ "$(python -c "import json;print(len(json.load(open('/tmp/myeongju.json'))))")" != "0" ] && \
             (cd hg && SITE_PUBLISH_OUT=$GITHUB_WORKSPACE/hangyeol-demo node --disable-warning=ExperimentalWarning scripts/daily-publish.js /tmp/myeongju.json)
           true
+      - name: 사이트 점검
+        run: python automation/site_check.py || true
       - name: 커밋·푸시
         run: |
           git config user.name "news-bot"; git config user.email "bot@users.noreply.github.com"
