@@ -27,9 +27,12 @@ jobs:
           SUMMARY_API_URL: ${{ secrets.SUMMARY_API_URL }}
           SUMMARY_API_KEY: ${{ secrets.SUMMARY_API_KEY }}
           SUMMARY_MODEL: ${{ secrets.SUMMARY_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REWRITE_MODEL: ${{ secrets.REWRITE_MODEL }}
         run: |
           python automation/news_fetch.py songan   --max 5 --slot $SLOT --out /tmp/songan.json
           python automation/news_fetch.py myeongju --max 4 --slot $SLOT --out /tmp/myeongju.json
+          python automation/rewrite.py /tmp/songan.json; python automation/rewrite.py /tmp/myeongju.json
           [ "$(python -c "import json;print(len(json.load(open('/tmp/songan.json'))))")" != "0" ] && python automation/songan_add.py songan-demo /tmp/songan.json
           python automation/songan_feeds.py songan-demo
           [ -d hg ] && [ "$(python -c "import json;print(len(json.load(open('/tmp/myeongju.json'))))")" != "0" ] && \

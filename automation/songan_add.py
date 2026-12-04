@@ -7,7 +7,9 @@ JSON 항목: {section(정치|경제|사회|문화|스포츠|오피니언), title
 import sys,re,json,html,glob,os,datetime,urllib.parse
 D=sys.argv[1].rstrip('/'); items=json.load(open(sys.argv[2],encoding='utf8'))
 SEC={'정치':'politics','경제':'economy','사회':'society','문화':'culture','스포츠':'sports','오피니언':'opinion'}
-BASE='https://mjsong2313-debug.github.io/cms-promo/songan-demo'
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from siteconf import base as _b
+BASE=_b('songan')
 rd=lambda p:open(f'{D}/{p}',encoding='utf8').read()
 def wr(p,s): open(f'{D}/{p}','w',encoding='utf8').write(s)
 E=html.escape

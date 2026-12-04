@@ -11,7 +11,7 @@ for m in re.finditer(r'<url>.*?</url>', s, re.S):
     u = m.group(0); loc = re.search(r'<loc>.*/([^/<]+\.html)</loc>', u)
     f = f'{D}/{loc.group(1)}' if loc else None
     raw = open(f, encoding='utf8').read() if f and os.path.exists(f) else ''
-    if any(k in raw for k in ('보도자료', '뉴스와이어')): dropped += 1; continue
+    if any(k in raw for k in ('보도자료', '뉴스와이어')) and '편집국 작성' not in raw: dropped += 1; continue
     out.append(u)
 head = s[:s.index('<url>')] if '<url>' in s else s.replace('</urlset>', '')
 open(p, 'w', encoding='utf8').write(head + '\n'.join(out) + '\n</urlset>\n')

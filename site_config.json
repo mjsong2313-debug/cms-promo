@@ -1,0 +1,17 @@
+{
+  "_설명": "신문사 등록 후 이 파일의 값만 채우고 `python automation/register_apply.py --apply` 한 번 실행하면 두 신문 전체에 반영됩니다. 빈 값(\"\")은 건드리지 않습니다.",
+  "songan": {
+    "name": "송안일보", "dir": "songan-demo",
+    "base": "https://mjsong2313-debug.github.io/cms-promo/songan-demo",
+    "domain": "",
+    "regno": "", "regdate": "", "phone": "", "email": "", "youth_officer": "",
+    "naver_verification": "", "google_verification": "", "bing_verification": ""
+  },
+  "myeongju": {
+    "name": "명주일보", "dir": "hangyeol-demo",
+    "base": "https://mjsong2313-debug.github.io/cms-promo/hangyeol-demo",
+    "domain": "",
+    "regno": "", "regdate": "", "phone": "", "email": "", "youth_officer": "",
+    "naver_verification": "", "google_verification": "", "bing_verification": ""
+  }
+}

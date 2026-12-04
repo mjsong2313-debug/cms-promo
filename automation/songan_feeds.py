@@ -2,7 +2,9 @@
 """송안일보 rss.xml·sitemap.xml 생성 + 루트 절대경로 링크를 상대경로로 정리. 사용: songan_feeds.py <songan-demo 폴더>"""
 import sys, os, re, glob, html, datetime
 D = sys.argv[1].rstrip('/')
-BASE = 'https://mjsong2313-debug.github.io/cms-promo/songan-demo'
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from siteconf import base as _b
+BASE = _b('songan')
 E = html.escape
 # 1) 링크 정리 (루트 절대경로 → 상대경로)
 for f in glob.glob(f'{D}/**/*.html', recursive=True):
@@ -40,7 +42,7 @@ open(f'{D}/sitemap.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encod
 
 # 3) 구글 뉴스 사이트맵 (최근 48시간 기사만)
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
-PRESS = lambda n: any(k in open(f'{D}/article/{n}.html', encoding='utf8').read() for k in ('보도자료','뉴스와이어'))
+PRESS = lambda n: (lambda t: any(k in t for k in ('보도자료','뉴스와이어')) and '편집국 작성' not in t)(open(f'{D}/article/{n}.html', encoding='utf8').read())
 recent = [a for a in arts if not PRESS(a[1]) and (now - datetime.datetime.fromisoformat(a[0])).total_seconds() <= 48*3600]
 nitems = ''.join(f'<url><loc>{BASE}/article/{n}.html</loc><news:news><news:publication><news:name>송안일보</news:name><news:language>ko</news:language></news:publication><news:publication_date>{p}</news:publication_date><news:title>{E(t)}</news:title></news:news></url>' for p, n, t, d in recent)
 open(f'{D}/sitemap-news.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">{nitems}</urlset>')

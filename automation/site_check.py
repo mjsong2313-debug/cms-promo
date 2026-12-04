@@ -105,7 +105,7 @@ def extra(site):
         if not m: miss["datePublished 없음"] += 1; continue
         if not re.search(r'"dateModified"', raw): miss["dateModified 없음"] += 1
         if not re.search(r'"image"', raw): miss["image 없음"] += 1
-        press = "보도자료" in raw or "뉴스와이어" in raw
+        press = ("보도자료" in raw or "뉴스와이어" in raw) and "편집국 작성" not in raw
         y, w, _ = datetime.date.fromisoformat(m.group(1)[:10]).isocalendar()
         weeks[(y, w)][0 if press else 1] += 1
     print("\n--- %s 추가 점검" % site)
