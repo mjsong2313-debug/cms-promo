@@ -23,6 +23,13 @@ for f in glob.glob(f'{D}/article/*.html'):
         s = s.replace('<meta property="og:title"', f'<meta property="og:image" content="{DEF}">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta name="twitter:image" content="{DEF}">\n<meta property="og:title"', 1)
     if '"image"' not in s: s = s.replace('"datePublished"', f'"image":["{DEF}"],"datePublished"', 1)
     open(f, 'w', encoding='utf8').write(s)
+
+# 0-1) 공유 버튼 주소 바로잡기: 템플릿 복제 때 경로 없이 호스트만 남은 인코딩 주소(…github.io%2Farticle%2F9)를 현재 사이트 주소로 교체
+from urllib.parse import quote
+_SH = re.compile(r'https%3A%2F%2F[^%&"]+%2Farticle%2F(\d+)')
+for f in glob.glob(f'{D}/article/*.html'):
+    s = open(f, encoding='utf8').read(); t = _SH.sub(lambda m: quote(BASE, safe='') + '%2Farticle%2F' + m.group(1), s)
+    if t != s: open(f, 'w', encoding='utf8').write(t)
 # 2) 기사 목록
 arts = []
 for f in glob.glob(f'{D}/article/*.html'):
@@ -35,7 +42,7 @@ arts.sort(reverse=True)
 def rfc(iso): return datetime.datetime.fromisoformat(iso).strftime('%a, %d %b %Y %H:%M:%S %z')
 items = ''.join(f'<item><title>{E(t)}</title><link>{BASE}/article/{n}.html</link><guid>{BASE}/article/{n}.html</guid><pubDate>{rfc(p)}</pubDate><description>{E(d)}</description></item>' for p, n, t, d in arts[:30])
 open(f'{D}/rss.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>송안일보</title><link>{BASE}/</link><description>송안일보 최신 기사</description><language>ko</language>{items}</channel></rss>')
-pages = ['index.html', 'about.html', 'contact.html', 'corrections.html', 'editorial-policy.html', 'ethics.html', 'privacy.html', 'reader-committee.html', 'youth.html', 'region.html'] + [os.path.relpath(x, D) for x in sorted(glob.glob(f'{D}/section/*.html'))]
+pages = ['index.html', 'about.html', 'contact.html', 'corrections.html', 'editorial-policy.html', 'ethics.html', 'privacy.html', 'reader-committee.html', 'youth.html', 'region.html', 'staff.html'] + [os.path.relpath(x, D) for x in sorted(glob.glob(f'{D}/section/*.html'))]
 urls = ''.join(f'<url><loc>{BASE}/{x if x != "index.html" else ""}</loc></url>' for x in pages if os.path.exists(f'{D}/{x}'))
 urls += ''.join(f'<url><loc>{BASE}/article/{n}.html</loc><lastmod>{p[:10]}</lastmod></url>' for p, n, t, d in arts)
 open(f'{D}/sitemap.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')

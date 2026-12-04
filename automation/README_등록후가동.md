@@ -17,3 +17,6 @@
 
 ## C. 이미 적용된 기반
 색인 허용, NewsArticle/Breadcrumb JSON-LD, 뉴스 사이트맵(보도자료 전재 제외), sitemap·RSS, IndexNow, robots(검색·AI 검색 봇 허용), 기본 OG 이미지.
+
+## D. site_config.json 추가 항목 (2026-12-04)
+issue_date(발행연월일), address(발행소·주소), staff(기자·편집국 목록: name/role/bio/email) — staff를 채우면 staff.html(기자·편집국 소개)이 생성되고 about 페이지에 링크가 붙습니다(구글 투명성: 기자 약력·실제 연락처).

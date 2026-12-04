@@ -12,11 +12,13 @@ TEXT = ('.html', '.xml', '.txt', '.json')
 
 def placeholder_rules(c):
     r = []
-    if c['regno']: r.append((r'등록번호 000\b', f"등록번호 {c['regno']}"))
-    if c['regdate']: r.append((r'등록연월일 0000\.00\.00', f"등록연월일 {c['regdate']}"))
-    if c['phone']: r.append((r'02-0000', c['phone']))
-    if c['email']: r += [(r'이메일 000\b', f"이메일 {c['email']}"), (r'이메일: 000\b', f"이메일: {c['email']}"), (r'이메일: 편집국 이메일', f"이메일: {c['email']}")]
-    if c['youth_officer']: r.append((r'청소년보호책임자 000\b', f"청소년보호책임자 {c['youth_officer']}"))
+    if c['regno']: r.append((r'등록번호(:?) 000\b', lambda m: f"등록번호{m.group(1)} {c['regno']}"))
+    if c['regdate']: r.append((r'등록연월일(:?) 0000\.00\.00', lambda m: f"등록연월일{m.group(1)} {c['regdate']}"))
+    if c.get('issue_date'): r.append((r'발행연월일(:?) 0000\.00\.00', lambda m: f"발행연월일{m.group(1)} {c['issue_date']}"))
+    if c.get('address'): r.append((r'(발행소|주소)(:?) 서울 0000', lambda m: f"{m.group(1)}{m.group(2)} {c['address']}"))
+    if c['phone']: r.append((r'02-0000', lambda m: c['phone']))
+    if c['email']: r += [(r'이메일(:?) (000\b|편집국 이메일)', lambda m: f"이메일{m.group(1)} {c['email']}")]
+    if c['youth_officer']: r.append((r'청소년보호책임자(:?) 000\b', lambda m: f"청소년보호책임자{m.group(1)} {c['youth_officer']}"))
     return r
 
 def meta_tags(c):
@@ -36,7 +38,9 @@ def process(key):
         for pat, rep in rules: s = re.sub(pat, rep, s)
         if s != o: changed['치환'] += 1
         o2 = s
-        if new_base: s = s.replace(old, new_base)
+        if new_base:
+            from urllib.parse import quote
+            s = s.replace(old, new_base).replace(quote(old, safe=''), quote(new_base, safe=''))
         if s != o2: changed['주소'] += 1
         if metas and f.endswith(('index.html', 'home.html')) and os.path.dirname(f) == d:
             for m in metas:
@@ -44,9 +48,26 @@ def process(key):
                 if f'name="{nm}"' not in s: s = s.replace('</head>', m + '\n</head>', 1); changed['메타'] += 1
         if a.apply and s != o: open(f, 'w', encoding='utf8').write(s)
     print(f'[{c["name"]}] 변경 파일 — 자리표시자 {changed["치환"]} / 주소 {changed["주소"]} / 소유확인 메타 {changed["메타"]}')
-    left = sum(len(re.findall(r'등록번호 000|02-0000|이메일: ?000|이메일 000|청소년보호책임자 000|등록연월일 0000', open(f, encoding='utf8').read())) for f in files)
+    left = sum(len(re.findall(r'등록번호:? 000|02-0000|이메일:? 000|이메일: 편집국 이메일|청소년보호책임자:? 000|등록연월일:? 0000|발행연월일:? 0000|(발행소|주소):? 서울 0000', open(f, encoding='utf8').read())) for f in files)
     print(f'   아직 남은 자리표시자(config 미입력 항목): {left}건')
     return new_base, old
+
+def build_staff(key):
+    c = cfg[key]; d = c['dir']; st = c.get('staff') or []
+    if not st: return
+    import html as H
+    base = open(f'{d}/about.html', encoding='utf8').read()
+    li = ''.join(f'<li><strong>{H.escape(x["name"])}</strong> · {H.escape(x["role"])}<br>{H.escape(x.get("bio",""))}' + (f'<br>이메일: <a href="mailto:{H.escape(x["email"])}">{H.escape(x["email"])}</a>' if x.get('email') else '') + '</li>' for x in st)
+    body = f'<h1>기자·편집국 소개</h1><p>{c["name"]} 기사를 쓰고 책임지는 사람들입니다. 기사 아래 바이라인의 기자 이름에서 이곳으로 연결됩니다.</p><ul>{li}</ul>'
+    out = re.sub(r'(<article class="article page">).*?(</article>)', lambda m: m.group(1) + body + m.group(2), base, count=1, flags=re.S)
+    out = re.sub(r'<title>.*?</title>', f'<title>기자·편집국 소개 - {c["name"]}</title>', out, count=1)
+    out = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + c['base'].rstrip('/') + '/staff.html', out, count=1)
+    out = re.sub(r'<script type="application/ld\+json">.*?</script>', '', out, flags=re.S)
+    open(f'{d}/staff.html', 'w', encoding='utf8').write(out)
+    for x in ('about.html',):
+        t = open(f'{d}/{x}', encoding='utf8').read()
+        if 'staff.html' not in t: open(f'{d}/{x}', 'w', encoding='utf8').write(t.replace('</article>', '<p><a href="staff.html">기자·편집국 소개 보기</a></p></article>', 1))
+    print(f'[{c["name"]}] 기자·편집국 소개 페이지 생성 ({len(st)}명)')
 
 def main():
     papers = [a.paper] if a.paper else ['songan', 'myeongju']
@@ -70,6 +91,7 @@ def main():
         host = re.sub(r'^https?://', '', new_base).split('/')[0]
         open(f"{cfg[k]['dir']}/robots.txt", 'w', encoding='utf8').write(f"User-agent: *\nAllow: /\n\nSitemap: {new_base}/sitemap.xml\nSitemap: {new_base}/sitemap-news.xml\n")
         print(f'[{cfg[k]["name"]}] 도메인 전환 {old} → {new_base}  (배포 시 CNAME={host})')
+    for k in papers: build_staff(k)
     open(wf, 'w', encoding='utf8').write(w); open('robots.txt', 'w', encoding='utf8').write(rb)
     json.dump(cfg, open('site_config.json', 'w', encoding='utf8'), ensure_ascii=False, indent=2)
     subprocess.run([sys.executable, 'automation/songan_feeds.py', 'songan-demo']); subprocess.run([sys.executable, 'automation/news_sitemap_filter.py']); subprocess.run([sys.executable, 'automation/site_check.py'])
