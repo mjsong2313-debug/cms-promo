@@ -44,6 +44,8 @@ for f in json.load(open(a.feeds))['feeds']:
         link=it.findtext('link') or ''; title=strip(it.findtext('title')); desc=strip(it.findtext('description'))
         h=hashlib.sha1((link or title).encode()).hexdigest()[:16]
         if h in seen or not title: continue
+        txt = title + ' ' + desc
+        if len(re.findall(r'[가-힣]', txt)) < 0.3 * max(1, len(re.sub(r'[\s\W\d_]', '', txt))): continue   # 한글 아닌 외신·영문 보도자료는 한국어 신문에 싣지 않는다(언어 불일치 방지)
         loc=locate(title+' '+desc)
         if (a.paper=='songan')!=bool(loc): continue
         try: pub=email.utils.parsedate_to_datetime(it.findtext('pubDate')).astimezone(KST)

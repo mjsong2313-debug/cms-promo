@@ -37,8 +37,27 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-# AI 학습용 크롤러(GPTBot, ClaudeBot, CCBot, Google-Extended)는 별도 규칙 없음 = 현재 허용.
-# 막을지는 운영 판단 사항: 막으려면 해당 User-agent에 Disallow: / 를 추가.
+# AI 학습용 크롤러: 차단 (검색·인용용 봇은 위에서 허용했으므로 AI 답변 인용에는 영향 없음, 구글 검색 노출과 Google-Extended 는 무관)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
 
 Sitemap: https://mjsong2313-debug.github.io/cms-promo/sitemap.xml
 Sitemap: https://mjsong2313-debug.github.io/cms-promo/songan-demo/sitemap.xml

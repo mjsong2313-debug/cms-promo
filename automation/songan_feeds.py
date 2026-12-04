@@ -39,6 +39,31 @@ for f in glob.glob(f'{D}/article/*.html'):
     p = re.search(r'"datePublished":"([^"]+)"', s)
     if t and p: arts.append((p.group(1), n, re.sub('<.*?>', '', t.group(1)).strip(), html.unescape(d.group(1)) if d else ''))
 arts.sort(reverse=True)
+
+# 3) 사이트 내 검색: 검색창이 가리키던 /search(없는 주소)를 실제 search.html + search-index.json 으로 연결
+import json as _json
+_idx = [{'u': f'article/{n}.html', 't': t, 'd': d[:160], 'p': p} for p, n, t, d in arts]
+open(f'{D}/search-index.json', 'w', encoding='utf8').write(_json.dumps(_idx, ensure_ascii=False, separators=(',', ':')))
+_tpl = open(f'{D}/about.html', encoding='utf8').read()
+_body = ('<h1>기사 검색</h1><form class="search" action="search.html" method="get" role="search" style="display:flex!important;gap:6px"><input type="search" id="q" name="q" placeholder="기사 검색" aria-label="기사 검색" maxlength="60" style="flex:1"><button type="submit">검색</button></form>'
+  '<p id="msg"></p><ul id="res"></ul><script>(function(){var q=new URLSearchParams(location.search).get("q")||"";var i=document.getElementById("q");i.value=q;if(!q)return;'
+  'fetch("search-index.json").then(function(r){return r.json()}).then(function(a){var k=q.toLowerCase().split(/\\s+/).filter(Boolean);'
+  'var h=a.filter(function(x){var t=(x.t+" "+x.d).toLowerCase();return k.every(function(w){return t.indexOf(w)>-1})});'
+  'var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c]})};'
+  'document.getElementById("msg").textContent=h.length?h.length+"건":"검색 결과가 없습니다.";'
+  'document.getElementById("res").innerHTML=h.slice(0,50).map(function(x){return "<li><a href=\\""+x.u+"\\">"+e(x.t)+"</a><br><small>"+e(x.d)+"</small></li>"}).join("")})})()</script>')
+import re as _re
+_o = _re.sub(r'(<article class="article page">).*?(</article>)', lambda m: m.group(1) + _body + m.group(2), _tpl, count=1, flags=_re.S)
+_o = _re.sub(r'<title>.*?</title>', '<title>기사 검색 - 송안일보</title>', _o, count=1)
+_o = _re.sub(r'<script type="application/ld\+json">.*?</script>', '', _o, flags=_re.S)
+_o = _re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex,follow">', _o)
+_o = _re.sub(r'<link rel="canonical"[^>]*>', '', _o)
+open(f'{D}/search.html', 'w', encoding='utf8').write(_o)
+# 검색창: 존재하지 않는 /search → search.html, 데모 CSS 가 숨기던 .search 복원, SearchAction 주소 수정
+for f in glob.glob(f'{D}/**/*.html', recursive=True):
+    t = open(f, encoding='utf8').read(); n = t.replace('action="/search"', f'action="{BASE}/search.html"').replace('.search,.stg-bar', '.stg-bar').replace(f'{BASE}/search?q=', f'{BASE}/search.html?q=')
+    if n != t: open(f, 'w', encoding='utf8').write(n)
+
 def rfc(iso): return datetime.datetime.fromisoformat(iso).strftime('%a, %d %b %Y %H:%M:%S %z')
 items = ''.join(f'<item><title>{E(t)}</title><link>{BASE}/article/{n}.html</link><guid>{BASE}/article/{n}.html</guid><pubDate>{rfc(p)}</pubDate><description>{E(d)}</description></item>' for p, n, t, d in arts[:30])
 open(f'{D}/rss.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>송안일보</title><link>{BASE}/</link><description>송안일보 최신 기사</description><language>ko</language>{items}</channel></rss>')

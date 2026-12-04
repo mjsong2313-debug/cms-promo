@@ -89,7 +89,7 @@ def main():
             w = w.replace('          SLOT:', f'          SITE_PUBLISH_URL: {new_base}\n          SLOT:', 1)
         # 도메인 루트 배포용 robots.txt / CNAME 은 사이트 폴더에 같이 둔다
         host = re.sub(r'^https?://', '', new_base).split('/')[0]
-        open(f"{cfg[k]['dir']}/robots.txt", 'w', encoding='utf8').write(f"User-agent: *\nAllow: /\n\nSitemap: {new_base}/sitemap.xml\nSitemap: {new_base}/sitemap-news.xml\n")
+        open(f"{cfg[k]['dir']}/robots.txt", 'w', encoding='utf8').write(open('robots.txt', encoding='utf8').read().split('Sitemap:')[0].replace('Disallow: /popup/\nDisallow: /sample/\n', '') + f"Sitemap: {new_base}/sitemap.xml\nSitemap: {new_base}/sitemap-news.xml\n")
         print(f'[{cfg[k]["name"]}] 도메인 전환 {old} → {new_base}  (배포 시 CNAME={host})')
     for k in papers: build_staff(k)
     open(wf, 'w', encoding='utf8').write(w); open('robots.txt', 'w', encoding='utf8').write(rb)
