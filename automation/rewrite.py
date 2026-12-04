@@ -33,7 +33,9 @@ nums = lambda s: set(re.findall(r'\d[\d,.]*', s))
 def main(p):
     items = json.load(open(p, encoding='utf8')); done = kept = 0
     if not KEY and not os.environ.get('REWRITE_MOCK'): print('rewrite: API 키 없음 → 원문 그대로 통과(보도자료 표기 유지)'); return
+    cap = int(os.environ.get('REWRITE_MAX') or 4)   # 한 번에 새로 쓰는 기사 수 상한(대량 생성 오인 방지, 구글 scaled content 정책)
     for it in items:
+        if done >= cap: kept += 1; continue
         src = it['source'].replace(' 보도자료', ''); orig = it['body']; ok = False
         for _ in range(2):
             try: n = call(it['title'], orig, src)
