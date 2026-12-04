@@ -1,7 +1,42 @@
+# 검색·AI 답변 크롤러: 모두 허용 (색인·인용 노출 우선)
 User-agent: *
 Allow: /
 Disallow: /popup/
 Disallow: /sample/
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# AI 학습용 크롤러(GPTBot, ClaudeBot, CCBot, Google-Extended)는 별도 규칙 없음 = 현재 허용.
+# 막을지는 운영 판단 사항: 막으려면 해당 User-agent에 Disallow: / 를 추가.
+
 Sitemap: https://mjsong2313-debug.github.io/cms-promo/sitemap.xml
 Sitemap: https://mjsong2313-debug.github.io/cms-promo/songan-demo/sitemap.xml
 Sitemap: https://mjsong2313-debug.github.io/cms-promo/songan-demo/sitemap-news.xml

@@ -12,6 +12,15 @@ for f in glob.glob(f'{D}/**/*.html', recursive=True):
     s = re.sub(r'<link rel="manifest" href="/manifest.webmanifest">\n?', '', s)
     s = s.replace('href="/rss.xml"', f'href="{pre}rss.xml"').replace('href="/sitemap"', f'href="{pre}sitemap.xml"').replace('href="/ads-inquiry"', f'href="{pre}contact.html"')
     if s != o: open(f, 'w', encoding='utf8').write(s)
+
+# 0) 이미지 없는 기사에 기본 OG 이미지 연결 (구글 뉴스 권장: image 필수)
+DEF = BASE + '/static/og-default.png'
+for f in glob.glob(f'{D}/article/*.html'):
+    s = open(f, encoding='utf8').read()
+    if 'og:image"' not in s:
+        s = s.replace('<meta property="og:title"', f'<meta property="og:image" content="{DEF}">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta name="twitter:image" content="{DEF}">\n<meta property="og:title"', 1)
+    if '"image"' not in s: s = s.replace('"datePublished"', f'"image":["{DEF}"],"datePublished"', 1)
+    open(f, 'w', encoding='utf8').write(s)
 # 2) 기사 목록
 arts = []
 for f in glob.glob(f'{D}/article/*.html'):
@@ -31,7 +40,8 @@ open(f'{D}/sitemap.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encod
 
 # 3) 구글 뉴스 사이트맵 (최근 48시간 기사만)
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
-recent = [a for a in arts if (now - datetime.datetime.fromisoformat(a[0])).total_seconds() <= 48*3600]
+PRESS = lambda n: any(k in open(f'{D}/article/{n}.html', encoding='utf8').read() for k in ('보도자료','뉴스와이어'))
+recent = [a for a in arts if not PRESS(a[1]) and (now - datetime.datetime.fromisoformat(a[0])).total_seconds() <= 48*3600]
 nitems = ''.join(f'<url><loc>{BASE}/article/{n}.html</loc><news:news><news:publication><news:name>송안일보</news:name><news:language>ko</news:language></news:publication><news:publication_date>{p}</news:publication_date><news:title>{E(t)}</news:title></news:news></url>' for p, n, t, d in recent)
 open(f'{D}/sitemap-news.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">{nitems}</urlset>')
 print('feeds ok: articles', len(arts), '뉴스사이트맵', len(recent))

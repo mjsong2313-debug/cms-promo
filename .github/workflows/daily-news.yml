@@ -35,6 +35,8 @@ jobs:
           [ -d hg ] && [ "$(python -c "import json;print(len(json.load(open('/tmp/myeongju.json'))))")" != "0" ] && \
             (cd hg && SITE_PUBLISH_OUT=$GITHUB_WORKSPACE/hangyeol-demo node --disable-warning=ExperimentalWarning scripts/daily-publish.js /tmp/myeongju.json)
           true
+      - name: 뉴스 사이트맵 정리
+        run: python automation/news_sitemap_filter.py
       - name: 사이트 점검
         run: python automation/site_check.py || true
       - name: 커밋·푸시
