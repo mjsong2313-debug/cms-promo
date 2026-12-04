@@ -3,3 +3,7 @@ Allow: /
 Disallow: /popup/
 Disallow: /sample/
 Sitemap: https://mjsong2313-debug.github.io/cms-promo/sitemap.xml
+Sitemap: https://mjsong2313-debug.github.io/cms-promo/songan-demo/sitemap.xml
+Sitemap: https://mjsong2313-debug.github.io/cms-promo/songan-demo/sitemap-news.xml
+Sitemap: https://mjsong2313-debug.github.io/cms-promo/hangyeol-demo/sitemap.xml
+Sitemap: https://mjsong2313-debug.github.io/cms-promo/hangyeol-demo/sitemap-news.xml

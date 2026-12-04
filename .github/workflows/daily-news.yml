@@ -42,3 +42,5 @@ jobs:
           git config user.name "news-bot"; git config user.email "bot@users.noreply.github.com"
           git add songan-demo hangyeol-demo automation/state
           git diff --cached --quiet || (git commit -qm "자동 게재 $(date -u +%F) $SLOT" && git push)
+      - name: IndexNow 알림
+        run: sleep 90; python automation/indexnow_ping.py || true
