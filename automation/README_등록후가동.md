@@ -20,3 +20,7 @@
 
 ## D. site_config.json 추가 항목 (2026-12-04)
 issue_date(발행연월일), address(발행소·주소), staff(기자·편집국 목록: name/role/bio/email) — staff를 채우면 staff.html(기자·편집국 소개)이 생성되고 about 페이지에 링크가 붙습니다(구글 투명성: 기자 약력·실제 연락처).
+
+## E. SNS 자동 게시 (키만 넣으면 가동)
+`automation/social_post.py` 가 매 게재 뒤 새 기사 링크를 올린다(편집국 작성 기사만, 1회 신문당 2건). Secrets: TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID_SONGAN/MYEONGJU, THREADS_USER_ID/THREADS_TOKEN(신문별 접미사 가능), X_BEARER_USER_TOKEN + X_ENABLE=1(비용 발생 가능). 키 없는 채널은 건너뜀.
+네이버 블로그·카페는 공식 API가 없고 자동 대량 발행이 스팸 취급되므로 자동화하지 않는다(초안만 제공).
