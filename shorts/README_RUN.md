@@ -30,3 +30,4 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - 영상은 무음으로 만든다(ffmpeg -an). 음악은 플랫폼 내장 음원: TikTok Studio 업로드 → 편집 → 사운드 → '제한 없음' 탭(상업 이용 가능)에서 고르고 '+' → 저장 → 게시. YouTube는 Studio 편집기 오디오 라이브러리.
 - 편마다 다른 곡. 설명란에 외부 음악 출처 문구는 더 이상 넣지 않는다.
 - ready/yg_tt.mp4 는 이미 무음본. TikTok 사용 곡: JYP=Future(Official Sound Studio). YG는 다른 곡(예: Sunrise)으로.
+- 12/8 재업로드(음악 규칙 변경): YouTube YG=m5Q-b9hWtio(Sugar Zone), JYP=BSBJ1rTQL90(Sunny Travel), 모두 YouTube 오디오 보관함 곡(출처 표기 불필요). 옛 02AJhQ0xjrE·AnwfrU3qNzU 삭제. TikTok JYP=Future(제한 없음 탭)로 재게시, 옛 편 삭제. YouTube 음악 넣기: Studio /video/<id>/editor → 시작하기 → 오디오 → 곡 '추가' → 저장 → 변경사항 확인(체크 후). 업로드는 비공개로 올린 뒤 편집 끝나고 공개.
