@@ -19,3 +19,8 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - 쓰지 않는 곳: 뉴스·블로그·나무위키·구글 일반 이미지(저작권 경고 → 채널 삭제 위험). 사용 허락 메일을 받은 사진은 가능.
 - 사옥 사진은 최대한 실사진. 없으면 AI 일러스트('AI-GENERATED' 표시). 사진 출처는 화면 하단·설명란에 표기.
 - 예: JYP 사옥 = en.wikipedia File:JYP Entertainment building in the Gangdong District.jpg (CC BY-SA 4.0, 작성자 Explicit).
+
+## 게시 완료 기록
+- HYBE: YouTube jf0R9ZtTqfE, TikTok 게시됨
+- JYP: YouTube AnwfrU3qNzU(고정 댓글 완료, 12/8), TikTok 사진판 게시됨(일러스트판 삭제)
+- 다음: YG (BLACKPINK·로제·제니·리사) → SM → 기타
