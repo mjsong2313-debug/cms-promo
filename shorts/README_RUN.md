@@ -25,3 +25,8 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - JYP: YouTube AnwfrU3qNzU(고정 댓글 완료, 12/8), TikTok 사진판 게시됨(일러스트판 삭제)
 - 다음: YG (BLACKPINK·로제·제니·리사) → SM → 기타
 - YG: YouTube 02AJhQ0xjrE (12/8), music 04_t3; ready/yg_tt.mp4 = TikTok용(글자카드 차례). 다음 SM(출구 공식확인 후, 로비·굿즈숍 입장 가능 훅)
+
+## 음악 규칙 변경 (12/8, 대표 지시) — 직접 만든 배경음(Kevin MacLeod 등) 사용 금지
+- 영상은 무음으로 만든다(ffmpeg -an). 음악은 플랫폼 내장 음원: TikTok Studio 업로드 → 편집 → 사운드 → '제한 없음' 탭(상업 이용 가능)에서 고르고 '+' → 저장 → 게시. YouTube는 Studio 편집기 오디오 라이브러리.
+- 편마다 다른 곡. 설명란에 외부 음악 출처 문구는 더 이상 넣지 않는다.
+- ready/yg_tt.mp4 는 이미 무음본. TikTok 사용 곡: JYP=Future(Official Sound Studio). YG는 다른 곡(예: Sunrise)으로.
