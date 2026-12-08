@@ -26,6 +26,9 @@ def body_of(link,fallback):
         if n>1100: break
         out.append(p); n+=len(p)
     return '\n\n'.join(out)
+def photo_of(raw):
+    m=re.search(r'https?://file\.newswire\.co\.kr/data/datafile2/thumb(?:_\d+)?/[^"\'\s<>)]+\.(?:jpe?g|png)',raw,re.I)
+    return re.sub(r'^http:','https:',re.sub(r'/thumb(?:_\d+)?/','/thumb_640/',m.group(0))) if m else ''
 def summarize(title,body):
     url=os.environ.get('SUMMARY_API_URL')
     if url:
@@ -50,14 +53,21 @@ for f in json.load(open(a.feeds))['feeds']:
         if (a.paper=='songan')!=bool(loc): continue
         try: pub=email.utils.parsedate_to_datetime(it.findtext('pubDate')).astimezone(KST)
         except Exception: pub=datetime.datetime.now(KST)
-        items.append((pub,h,f['name'],link,title,desc,loc))
+        items.append((pub,h,f['name'],link,title,desc,loc,photo_of(ET.tostring(it,encoding='unicode'))))
 items.sort(key=lambda x:x[0],reverse=True); out=[]
 base=60 if a.slot=='am' else 70
-for pub,h,src,link,title,desc,loc in items[:a.max]:
+used={}
+items.sort(key=lambda x:not x[7])   # 사진 있는 자료 먼저(같은 조건이면 최신순 유지)
+for pub,h,src,link,title,desc,loc,img in items[:a.max]:
     b=body_of(link,desc); sec=section(title+' '+desc)
     e={'section':sec,'title':title[:60],'summary':summarize(title,b),'body':b,'published_at':pub.isoformat(timespec='seconds'),'source':f'{src} 보도자료'}
+    if img: e.update({'image':img,'image_alt':title[:100],'image_credit':f'{src} 제공'})
     if a.paper=='songan': e.update(loc)
-    else: e.update({'n':base+len(out),'agency':src})
+    else:
+        d=pub.strftime('%y%m%d'); used.setdefault(d,set())
+        n=next((k for k in list(range(base,100))+list(range(1,base)) if k not in used[d] and not os.path.exists(f'{HERE}/../hangyeol-demo/a_hg{d}{k:02d}.html')),None)
+        if n is None: continue
+        used[d].add(n); e.update({'n':n,'agency':src})
     out.append(e); seen.add(h)
 json.dump(out,open(a.out,'w',encoding='utf8'),ensure_ascii=False,indent=1)
 if not a.no_mark: os.makedirs(os.path.dirname(seen_p),exist_ok=True); json.dump(sorted(seen)[-5000:],open(seen_p,'w'))

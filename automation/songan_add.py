@@ -18,7 +18,8 @@ tpl=rd('article/38.html'); nid=max(nums)
 def card(a,pre,tag,lead=False):
     h='h2' if tag=='row' else 'h3'
     sm=f'<p>{E(a["summary"])}</p>' if tag=='row' else ''
-    return (f'<article class="card {tag}"><div class="tx"><{h}><a href="{pre}article/{a["id"]}.html">{E(a["title"])}</a></{h}>{sm}'
+    th=(f'<a class="th " href="{pre}article/{a["id"]}.html" tabindex="-1" aria-hidden="true"><img referrerpolicy="no-referrer" src="{E(a["image"])}" alt="" decoding="async" loading="lazy"></a>') if a.get('image') else ''
+    return (f'<article class="card {tag}">{th}<div class="tx"><{h}><a href="{pre}article/{a["id"]}.html">{E(a["title"])}</a></{h}>{sm}'
             f'<div class="meta"><span class="cat">{a["section"]}</span> <time datetime="{a["utc"]}">{a["disp"]}</time></div></div></article>')
 for a in items:
     nid+=1; a['id']=nid
@@ -55,6 +56,12 @@ for a in items:
         if city: ld.append({"@type":"ListItem","position":3,"name":a['city_ko'],"item":f"{BASE}/region/{prov}/{city}"})
     else: ld.append({"@type":"ListItem","position":2,"name":a['section'],"item":f"{BASE}/section/{SEC[a['section']]}"})
     s=re.sub(r'"itemListElement":\[.*?\]\}\]\}',lambda m:'"itemListElement":'+json.dumps(ld,ensure_ascii=False,separators=(',',':'))+'}]}',s,count=1,flags=re.S)
+    if a.get('image'):
+        img=a['image']; alt=E(a.get('image_alt') or a['title']); cr=E(a.get('image_credit') or '')
+        fig=f'<figure class="photo"><img referrerpolicy="no-referrer" src="{E(img)}" alt="{alt}" fetchpriority="high"><figcaption>{alt} / 사진={cr}</figcaption></figure>'
+        s=s.replace('<div class="body">',fig+'<div class="body">',1)
+        s=s.replace('</head>',f'<meta property="og:image" content="{E(img)}">\n</head>',1)
+        s=s.replace('"datePublished"','"image":['+json.dumps(img)+'],"datePublished"',1)
     wr(f'article/{nid}.html',s)
     # 섹션 목록
     p=f'section/{SEC[a["section"]]}.html'; t=rd(p)
