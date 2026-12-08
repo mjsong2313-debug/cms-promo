@@ -40,3 +40,4 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - `shorts/thumbs/make_thumbs.py`: 영상별 한복커플 장면(2초 프레임)+큰 제목(흰/노랑) 1080x1920 JPG 생성. M 딕셔너리에 `유튜브ID:(클립번호,제목1,제목2)` 추가.
 - 업로드: Studio edit 페이지 → find "hidden thumbnail file-input" → file_upload(origin https://studio.youtube.com) → `ytcp-button#save` 클릭. 42편 적용 완료.
 - 신규 Shorts 업로드 시 썸네일 단계 포함할 것.
+- 12/8 밤 추가 게시: an07 세금환급(A, 법령 확인), taxi(T). 글자카드 재고 없음 → 새 소재 필요(SM 등). 9편은 영상 출처가 뉴스라 공식 확인 전 보류.

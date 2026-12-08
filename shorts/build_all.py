@@ -23,13 +23,13 @@ def cta():
 def P(n,top,sub,tag='Real photo',t=1.3):
     return (card(photo_bg(n),top,sub,bottom=tag),t)
 V={
-'taxi':[(hook('TAXI IN SEOUL','No Kakao account?'),1.6),P(3,'1. Install','k.ride (Kakao Mobility)'),P(1,'2. Sign up with','phone + Google/Apple/email'),P(4,'3. Add a card','issued abroad. Charged after the ride'),P(2,'BONUS','Chat via auto-translation'),P(3,'Terms change','Check the app store first'),(cta(),2.0)],
+'taxi':[(hook('TAXI IN SEOUL','No Kakao account?'),1.6),P(3,'1. Install','k.ride (Kakao Mobility)'),P(1,'2. Sign up with','Google / Apple / email'),P(4,'3. Add a card','issued abroad. Charged after the ride'),P(2,'BONUS','Chat in 100+ languages'),P(3,'Terms change','Check the app store first'),(cta(),2.0)],
 'kiosk':[(hook('FOREIGN CARD','AT SEOUL SUBWAY?'),1.6),P(5,'WORKS','Single tickets + Climate Card','Overseas Visa / Mastercard'),P(5,'WHERE','273 stations, Lines 1-8','New machines since Mar 17, 2026'),P(5,'CASH ONLY','Prepaid card top-ups'),P(7,'NOT YET','Tapping a foreign card at the gate','Seoul is aiming for 2027'),(cta(),2.0)],
 'luggage':[(hook("DON'T CARRY",'YOUR BAGS!'),1.6),P(11,'SEOUL STATION','Need to store your bags?','Seoul Station'),P(10,'T-Luggage','Basement level 1','Seoul Station passage'),P(9,'Stores bags for the day','or delivers to the airport','Illustration: station lockers, Busan'),P(11,'Book with the QR code','at the kiosk','Seoul Station'),P(10,'Hours: 9 AM - 10 PM','Prices not listed. Check first','Seoul Station passage'),(cta(),2.0)],
 'tmoney':[(hook('LEFTOVER','T-MONEY?'),1.6),P(8,'REFUND','Many convenience stores','T-money reader on a bus'),P(6,'Small balance only','about 20,000 won or less','Subway deposit refund machine'),P(8,'FEE','about 500 won','T-money reader on a bus'),P(6,'NOT REFUNDED','The card price itself','Subway deposit refund machine'),P(8,'TIP','Rules change. Ask first','T-money reader on a bus'),(cta(),2.0)],
 'maps':[(hook('GOOGLE MAPS','IN KOREA?'),1.6),P(12,'WORKS','Places, reviews','Illustrative photo, not Korea'),P(7,'MISSING','No walking or driving directions','Seoul subway'),P(12,'TRY NAVER MAP','English + walking directions','Illustrative photo, not Korea'),P(10,'TIP','Save both apps before your flight','Seoul Station passage'),(cta(),2.0)],
 }
-for name,segs in V.items():
+for name,segs in [(k,v) for k,v in V.items() if not sys.argv[1:] or k in sys.argv[1:]]:
     lst=open(f'seg/{name}.txt','w')
     for i,(im,t) in enumerate(segs):
         p=f'seg/{name}{i}.png';im.save(p);o=f'seg/{name}{i}.mp4';n=int(t*30)
@@ -39,5 +39,5 @@ for name,segs in V.items():
     lst.close()
     subprocess.run(f'ffmpeg -y -loglevel error -f concat -safe 0 -i seg/{name}.txt -c copy seg/{name}_s.mp4',shell=True,check=True)
     d=float(subprocess.run(f'ffprobe -v error -show_entries format=duration -of csv=p=0 seg/{name}_s.mp4',shell=True,capture_output=True,text=True).stdout)
-    subprocess.run(f'ffmpeg -y -loglevel error -i seg/{name}_s.mp4 -ss 8 -i {pick_music(name)} -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -af "afade=t=in:d=0.3,afade=t=out:st={d-1.2:.1f}:d=1.2,volume=0.9" -t {d} out/{name}.mp4',shell=True,check=True)
+    subprocess.run(f'ffmpeg -y -loglevel error -i seg/{name}_s.mp4 -an -c:v copy out/{name}.mp4',shell=True,check=True)  # 무음
     print(name,d,subprocess.run(f'ffprobe -v error -show_entries stream=codec_type -of csv=p=0 out/{name}.mp4',shell=True,capture_output=True,text=True).stdout.split())
