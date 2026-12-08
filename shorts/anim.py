@@ -28,8 +28,8 @@ def build(name,src,hook,cuts,cta,outdir="/home/claude/tt/out"):
     lst=f"/home/claude/tt/{name}_l.txt"; open(lst,"w").write("".join(f"file {s}\n" for s in segs))
     v=f"/home/claude/tt/{name}_v.mp4"; run("-f","concat","-safe","0","-i",lst,"-c","copy",v)
     d=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",v]))
-    out=f"{outdir}/{name}.mp4"; m=pick_music(name)
-    run("-i",v,"-ss","10","-i",m,"-map","0:v","-map","1:a","-c:v","libx264","-crf","27","-maxrate","2200k","-bufsize","4000k","-c:a","aac","-b:a","160k","-af",f"afade=t=in:d=0.3,afade=t=out:st={d-1.2:.1f}:d=1.2","-t",f"{d:.2f}",out)
-    return out,m
+    out=f"{outdir}/{name}.mp4"  # 무음 출력, 음악은 TikTok 안에서 넣는다
+    run("-i",v,"-an","-c:v","libx264","-crf","27","-maxrate","2200k","-bufsize","4000k",out)
+    return out,None
 if __name__=="__main__":
     print(build("an08","short08","SEOUL PALACE FEES",[(0.0,2.4),(3.5,1.4),(9.5,1.4),(13.0,1.4),(19.0,1.4),(30.0,1.9)],"seoulbylocals.blogspot.com"))

@@ -32,7 +32,7 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - ready/yg_tt.mp4 는 이미 무음본. TikTok 사용 곡: JYP=Future(Official Sound Studio). YG는 다른 곡(예: Sunrise)으로.
 - 12/8 재업로드(음악 규칙 변경): YouTube YG=m5Q-b9hWtio(Sugar Zone), JYP=BSBJ1rTQL90(Sunny Travel), 모두 YouTube 오디오 보관함 곡(출처 표기 불필요). 옛 02AJhQ0xjrE·AnwfrU3qNzU 삭제. TikTok JYP=Future(제한 없음 탭)로 재게시, 옛 편 삭제. YouTube 음악 넣기: Studio /video/<id>/editor → 시작하기 → 오디오 → 곡 '추가' → 저장 → 변경사항 확인(체크 후). 업로드는 비공개로 올린 뒤 편집 끝나고 공개.
 - TikTok 음원 (12/8 확인): 편집 → 사운드 검색창에서 소속사 가수 이름으로 검색하면 실제 곡이 나옴(예: BLACKPINK). 그 곡을 '+'로 넣는다. 'Future'(제한 없음 탭)는 대체용.
-- TikTok 초안 1개 보관: YG 편(무음 영상 + How You Like That). 번갈아 규칙상 JYP(글자카드) 다음은 애니메이션 차례이므로, 저녁 작업은 애니메이션 1개를 먼저 올리고 그 다음에 이 초안(TikTok Studio → 게시물 → 초안)을 게시한다.
+- 12/8 저녁 게시: an06 야간버스(A, Digital Horizon; 요금·반딧불버스 카드는 공식 확인이 아니라 제외), YG 초안(T) 게시 완료. 다음은 애니메이션(7 또는 9).
 - 확정 규칙(12/8 대표): TikTok 영상은 TikTok 곡, YouTube 영상은 YouTube 오디오 보관함 곡. 같은 영상을 두 플랫폼에 올릴 때도 각자 플랫폼 안에서 곡을 넣는다. 제작 스크립트는 항상 무음(-an)으로 출력.
 
 ## 썸네일 규칙 (12/8)
