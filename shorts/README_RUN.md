@@ -24,3 +24,4 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - HYBE: YouTube jf0R9ZtTqfE, TikTok 게시됨
 - JYP: YouTube AnwfrU3qNzU(고정 댓글 완료, 12/8), TikTok 사진판 게시됨(일러스트판 삭제)
 - 다음: YG (BLACKPINK·로제·제니·리사) → SM → 기타
+- YG: YouTube 02AJhQ0xjrE (12/8), music 04_t3; ready/yg_tt.mp4 = TikTok용(글자카드 차례). 다음 SM(출구 공식확인 후, 로비·굿즈숍 입장 가능 훅)
