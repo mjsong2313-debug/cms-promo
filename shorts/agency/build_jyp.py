@@ -50,22 +50,12 @@ for i,(p,l) in enumerate(zip([pts[0],pts[1],pts[2]],['Exit 2','',  'JYP'])):
     f=font(52);d.text((p[0]+50 if i<2 else p[0]-190,p[1]-90 if i==2 else p[1]-30),l,font=f,fill='white',stroke_width=4,stroke_fill='black')
 text(d,'About 500 m on foot',1620,70,'#ffd84d');text(d,'Schematic. Check a map app for the exact route',1760,44,'#9ab',3)
 segs.append((m,1.6))
-# 6 illustration
-ill=Image.new('RGB',(W,H));d=ImageDraw.Draw(ill)
-for yy in range(H):
-    c=int(40+90*yy/H);d.line((0,yy,W,yy),fill=(c//2,c//2,c+40))
-for i,(x,w,h) in enumerate([(60,220,900),(300,260,1150),(600,200,820),(830,200,1000)]):
-    d.rectangle((x,1400-h,x+w,1400),fill=(30+i*8,35,70));
-    for r in range(1400-h+30,1380,60):
-        for cx in range(x+20,x+w-30,50):d.rectangle((cx,r,cx+22,r+30),fill=(255,230,130) if (r+cx)%7<4 else (50,55,90))
-d.rectangle((0,1400,W,H),fill=(25,25,40));d.line((0,1560,W,1560),fill=(90,90,110),width=8)
-text(d,'The JYP area',150,92)
-f=font(44);t='AI-GENERATED ILLUSTRATION';d.rounded_rectangle((60,1740,60+d.textlength(t,font=f)+40,1810),12,fill='black',outline='#ff4d6d',width=4);d.text((80,1752),t,font=f,fill='white');text(d,'Not a real photo',1640,50)
-segs.append((ill,1.4))
+# 6 real building photo
+segs.append((card(photo_bg(6),'JYP Center','Seongnae-dong, Gangdong-gu',bottom='Real photo: JYP building (outside only)'),1.6))
 # 7 facts
 fc=solid('#14002b');d=ImageDraw.Draw(fc);y=text(d,'GOOD TO KNOW',380,96,'#ff4d9d');y=text(d,'205 Gangdong-daero, Gangdong-gu',y+30,64);y=text(d,'Office building: NOT open to the public',y+30,64,'#ffd84d');text(d,'Take photos from outside only',y+30,56);segs.append((fc,2.0))
 # 8 cta
-c=solid('#14002b');d=ImageDraw.Draw(c);y=text(d,'More K-pop agency',560,92);y=text(d,'routes coming',y,92,'#ff4d9d');y=text(d,'Follow @seoulbylocals',y+40,66,'#ffd84d');text(d,'Photos: LERK, Mobius6 (CC BY-SA 4.0). Distance: Visit Seoul',1700,36,'white',3);segs.append((c,2.0))
+c=solid('#14002b');d=ImageDraw.Draw(c);y=text(d,'More K-pop agency',560,92);y=text(d,'routes coming',y,92,'#ff4d9d');y=text(d,'Follow @seoulbylocals',y+40,66,'#ffd84d');text(d,'Photos: LERK, Mobius6, Explicit (CC BY-SA 4.0). Distance: Visit Seoul',1700,36,'white',3);segs.append((c,2.0))
 lst=open('list.txt','w')
 for i,(im,t) in enumerate(segs):
     p=f'seg/{i}.png';im.save(p)

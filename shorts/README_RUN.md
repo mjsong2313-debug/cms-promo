@@ -12,3 +12,10 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 5. 설명란 끝에 음악 출처 표기: Fork and Spoon / Faceoff / Stratosphere / Ghost Dance / Sugar Plum Dark Mix 는 "Music: <곡명> by Kevin MacLeod (incompetech.com), CC BY 3.0". Better 는 YouTube 라이브러리 곡.
 6. `python3 queue.py add A|T 이름` 로 기록 → posted.json 과 music/used.txt 를 저장소 shorts/ 에 복사해 commit·push.
 7. 보고 3줄 이내.
+
+## 사진 원칙 (대표님 12/8: 사진을 최대한 쓴다)
+- 쓰는 곳: Wikimedia Commons, 영어·한국어 위키백과 문서의 자유 라이선스 파일(en.wikipedia 로컬 파일도 CC 확인 후 사용: API prop=imageinfo extmetadata LicenseShortName), 공공누리(KOGL) 1유형 공공기관 사진, Google 이미지 '사용권 → 크리에이티브 커먼즈' 필터.
+- 찾기 어려우면 다른 AI(Gemini·ChatGPT·Meta AI, 대표님 계정 사용 허가)에 '재사용 가능 라이선스 사진 출처 찾기'를 시킨다. 단 결과는 직접 라이선스 페이지에서 확인.
+- 쓰지 않는 곳: 뉴스·블로그·나무위키·구글 일반 이미지(저작권 경고 → 채널 삭제 위험). 사용 허락 메일을 받은 사진은 가능.
+- 사옥 사진은 최대한 실사진. 없으면 AI 일러스트('AI-GENERATED' 표시). 사진 출처는 화면 하단·설명란에 표기.
+- 예: JYP 사옥 = en.wikipedia File:JYP Entertainment building in the Gangdong District.jpg (CC BY-SA 4.0, 작성자 Explicit).
