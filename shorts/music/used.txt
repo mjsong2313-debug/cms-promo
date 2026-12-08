@@ -1,0 +1,7 @@
+taxi|/home/claude/music/01_better.mp3
+kiosk|/home/claude/music/01_better.mp3
+luggage|/home/claude/music/01_better.mp3
+tmoney|/home/claude/music/01_better.mp3
+maps|/home/claude/music/01_better.mp3
+hybe|/home/claude/music/01_better.mp3
+an08|/home/claude/music/02_t1.mp3
