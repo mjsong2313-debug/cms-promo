@@ -34,3 +34,9 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - TikTok 음원 (12/8 확인): 편집 → 사운드 검색창에서 소속사 가수 이름으로 검색하면 실제 곡이 나옴(예: BLACKPINK). 그 곡을 '+'로 넣는다. 'Future'(제한 없음 탭)는 대체용.
 - TikTok 초안 1개 보관: YG 편(무음 영상 + How You Like That). 번갈아 규칙상 JYP(글자카드) 다음은 애니메이션 차례이므로, 저녁 작업은 애니메이션 1개를 먼저 올리고 그 다음에 이 초안(TikTok Studio → 게시물 → 초안)을 게시한다.
 - 확정 규칙(12/8 대표): TikTok 영상은 TikTok 곡, YouTube 영상은 YouTube 오디오 보관함 곡. 같은 영상을 두 플랫폼에 올릴 때도 각자 플랫폼 안에서 곡을 넣는다. 제작 스크립트는 항상 무음(-an)으로 출력.
+
+## 썸네일 규칙 (12/8)
+- 글자카드 Shorts는 첫 프레임이 베이지라 채널 그리드가 흐릿하게 보임 → 커스텀 썸네일 필수.
+- `shorts/thumbs/make_thumbs.py`: 영상별 한복커플 장면(2초 프레임)+큰 제목(흰/노랑) 1080x1920 JPG 생성. M 딕셔너리에 `유튜브ID:(클립번호,제목1,제목2)` 추가.
+- 업로드: Studio edit 페이지 → find "hidden thumbnail file-input" → file_upload(origin https://studio.youtube.com) → `ytcp-button#save` 클릭. 42편 적용 완료.
+- 신규 Shorts 업로드 시 썸네일 단계 포함할 것.
