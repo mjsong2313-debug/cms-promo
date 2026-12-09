@@ -48,7 +48,7 @@ jobs:
         run: python automation/site_check.py || true
       - name: 기사 쇼츠 제작(무음·사진 카드)
         run: |
-          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq fonts-noto-cjk
           pip install -q pillow
           python automation/news_short.py --max 2 || true
       - name: 쇼츠 파일 보관(14일)
@@ -63,7 +63,7 @@ jobs:
       - name: 커밋·푸시
         run: |
           git config user.name "news-bot"; git config user.email "bot@users.noreply.github.com"
-          git add songan-demo hangyeol-demo automation/state shorts/news/done.json shorts/news/meta.jsonl shorts/news/meta.jsonl.done
+          git add songan-demo hangyeol-demo automation/state; git add shorts/news/done.json shorts/news/meta.jsonl || true
           git diff --cached --quiet || (git commit -qm "자동 게재 $(date -u +%F) $SLOT" && git push)
       - name: IndexNow 알림
         run: sleep 90; python automation/indexnow_ping.py || true

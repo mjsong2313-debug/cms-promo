@@ -10,7 +10,12 @@ MAX = int(arg('--max', 2)); HOURS = int(arg('--hours', 30)); OUT = arg('--out', 
 B = 'https://mjsong2313-debug.github.io/cms-promo'
 SITES = [('송안일보', 'songan-demo', 'songan-demo/article/*.html', 'songan-demo/article/{}'), ('명주일보', 'hangyeol-demo', 'hangyeol-demo/a_*.html', 'hangyeol-demo/{}')]
 W, H = 1080, 1920
-F = lambda s, w='Bold': ImageFont.truetype(f'/usr/share/fonts/opentype/noto/NotoSansCJK-{w}.ttc', s, index=1)
+def F(s, w='Bold'):
+    import glob as g
+    c = g.glob(f'/usr/share/fonts/**/NotoSansCJK*-{w}.*', recursive=True) or g.glob('/usr/share/fonts/**/NotoSansCJK*-Bold.*', recursive=True) or g.glob('/usr/share/fonts/**/*CJK*.*', recursive=True)
+    if not c: raise SystemExit('한글 글꼴 없음')
+    try: return ImageFont.truetype(c[0], s, index=1)
+    except Exception: return ImageFont.truetype(c[0], s)
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
 os.makedirs(OUT, exist_ok=True); dp = f'{OUT}/done.json'
 done = set(json.load(open(dp))) if os.path.exists(dp) else set()
