@@ -40,6 +40,8 @@ jobs:
           true
       - name: 외국어 기사 처리·검색 주소 보정
         run: python automation/lang_guard.py
+      - name: 작성자 Person·주소 .html 보정
+        run: python automation/seo_fix.py
       - name: 뉴스 사이트맵 정리
         run: python automation/news_sitemap_filter.py
       - name: 사이트 점검
