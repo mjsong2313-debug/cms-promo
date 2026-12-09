@@ -74,7 +74,7 @@ open(f'{D}/sitemap.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encod
 
 # 3) 구글 뉴스 사이트맵 (최근 48시간 기사만)
 now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
-PRESS = lambda n: (lambda t: any(k in t for k in ('보도자료','뉴스와이어')) and '편집국 작성' not in t)(open(f'{D}/article/{n}.html', encoding='utf8').read())
+PRESS = lambda n: (lambda t: any(k in re.sub(r'\(출처:[^)]*\)','',t) for k in ('보도자료','뉴스와이어')) and '편집국 작성' not in t)(open(f'{D}/article/{n}.html', encoding='utf8').read())
 recent = [a for a in arts if not PRESS(a[1]) and (now - datetime.datetime.fromisoformat(a[0])).total_seconds() <= 48*3600]
 nitems = ''.join(f'<url><loc>{BASE}/article/{n}.html</loc><news:news><news:publication><news:name>송안일보</news:name><news:language>ko</news:language></news:publication><news:publication_date>{p}</news:publication_date><news:title>{E(t)}</news:title></news:news></url>' for p, n, t, d in recent)
 open(f'{D}/sitemap-news.xml', 'w', encoding='utf8').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">{nitems}</urlset>')
