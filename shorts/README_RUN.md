@@ -46,3 +46,8 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - YouTube pHyYZ0maH88 (공개·고정 댓글, 음악 Spring In My Step). ready/sm_tt.mp4 = TikTok 다음 글자카드(무음 → TikTok에서 aespa/NCT 곡 추가). AI 장면 없음.
 - TikTok 설명: How to visit SM (aespa & NCT): Suin-Bundang Line, Seoul Forest Station, Exit 5 (Visit Seoul). KWANGYA@SEOUL B1, free, 10:30-20:00. Photos: LERK, CartoonChess (CC BY-SA 4.0), Striker9498 (CC0). #kpop #aespa #nct #seoul
 - 사진 확보: Commons Special:FilePath 열고 Chrome screenshot save_to_disk → 크롭 (PC 폴더 불필요).
+
+## 12/9 번외: 부산 영도 해녀촌 편
+- `shorts/agency/build_busan.py` → `shorts/ready/busan_tt.mp4` (14.9초, 무음). 사진 `shorts/photos/bn_1~3.jpg`: Choi2451(CC0, 흰여울마을 2점), Cheolsoo87(CC BY-SA 4.0, 태종대 바다). Commons에 해녀촌 사진은 없어 글자카드로 처리.
+- 확인한 사실: 영도해녀촌=영도해녀문화전시관 1층(수산시장·길거리음식), 부산시티투어 그린라인 정류장(영도해녀촌→태종대), 전시관→태종대 차로 8분, 주소 동삼동 65-5. 영업시간·요금은 미확인이라 영상에서 뺐음(그린라인 수~일 운행만 표기).
+- 게시 전 확인: 태종대 가을철 입산통제(11/1~12/15, 날씨 따라) 안내 있음 → 12/15 이전 게시면 접근 문구 확인. TikTok/YouTube 곡은 각 플랫폼에서 넣을 것.
