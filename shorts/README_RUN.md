@@ -41,3 +41,8 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - 업로드: Studio edit 페이지 → find "hidden thumbnail file-input" → file_upload(origin https://studio.youtube.com) → `ytcp-button#save` 클릭. 42편 적용 완료.
 - 신규 Shorts 업로드 시 썸네일 단계 포함할 것.
 - 12/8 밤 추가 게시: an07 세금환급(A, 법령 확인), taxi(T). 글자카드 재고 없음 → 새 소재 필요(SM 등). 9편은 영상 출처가 뉴스라 공식 확인 전 보류.
+
+## 12/9 SM 편
+- YouTube pHyYZ0maH88 (공개·고정 댓글, 음악 Spring In My Step). ready/sm_tt.mp4 = TikTok 다음 글자카드(무음 → TikTok에서 aespa/NCT 곡 추가). AI 장면 없음.
+- TikTok 설명: How to visit SM (aespa & NCT): Suin-Bundang Line, Seoul Forest Station, Exit 5 (Visit Seoul). KWANGYA@SEOUL B1, free, 10:30-20:00. Photos: LERK, CartoonChess (CC BY-SA 4.0), Striker9498 (CC0). #kpop #aespa #nct #seoul
+- 사진 확보: Commons Special:FilePath 열고 Chrome screenshot save_to_disk → 크롭 (PC 폴더 불필요).
