@@ -13,3 +13,4 @@ yg_agency|TikTok: How You Like That
 an07_taxrefund|TikTok: Sunrise
 taxi|TikTok: Quick Slice
 an09_hotel_tax|TikTok: Keys to the City (Peculiar Pete)
+sm_agency|TikTok: Supernova (aespa)
