@@ -9,6 +9,36 @@
    "name": "문화체육관광부 보도자료",
    "url": "http://www.mcst.go.kr/common/rss/press.jsp",
    "verified": false
+  },
+  {
+   "name": "강화군 소식",
+   "url": "https://news.google.com/rss/search?q=%EA%B0%95%ED%99%94%EA%B5%B0%20when%3A2d&hl=ko&gl=KR&ceid=KR:ko",
+   "need_body": true,
+   "verified": false
+  },
+  {
+   "name": "옹진군 소식",
+   "url": "https://news.google.com/rss/search?q=%EC%98%B9%EC%A7%84%EA%B5%B0%20when%3A2d&hl=ko&gl=KR&ceid=KR:ko",
+   "need_body": true,
+   "verified": false
+  },
+  {
+   "name": "가평군 소식",
+   "url": "https://news.google.com/rss/search?q=%EA%B0%80%ED%8F%89%EA%B5%B0%20when%3A2d&hl=ko&gl=KR&ceid=KR:ko",
+   "need_body": true,
+   "verified": false
+  },
+  {
+   "name": "양평군 소식",
+   "url": "https://news.google.com/rss/search?q=%EC%96%91%ED%8F%89%EA%B5%B0%20when%3A2d&hl=ko&gl=KR&ceid=KR:ko",
+   "need_body": true,
+   "verified": false
+  },
+  {
+   "name": "연천군 소식",
+   "url": "https://news.google.com/rss/search?q=%EC%97%B0%EC%B2%9C%EA%B5%B0%20when%3A2d&hl=ko&gl=KR&ceid=KR:ko",
+   "need_body": true,
+   "verified": false
   }
  ]
 }

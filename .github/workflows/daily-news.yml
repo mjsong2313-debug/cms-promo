@@ -20,7 +20,7 @@ jobs:
         with: {python-version: '3.12'}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - run: pip install -q trafilatura
+      - run: pip install -q trafilatura googlenewsdecoder
       - name: 기사 수집·게재
         env:
           SLOT: ${{ github.event.inputs.slot || (github.event.schedule == '23 1 * * *' && 'am' || 'pm') }}

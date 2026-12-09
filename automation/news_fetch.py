@@ -49,18 +49,25 @@ for f in json.load(open(a.feeds))['feeds']:
         if h in seen or not title: continue
         txt = title + ' ' + desc
         if len(re.findall(r'[가-힣]', txt)) < 0.3 * max(1, len(re.sub(r'[\s\W\d_]', '', txt))): continue   # 한글 아닌 외신·영문 보도자료는 한국어 신문에 싣지 않는다(언어 불일치 방지)
+        if f.get('need_body'):   # 군 소식(구글뉴스 목록): 원문 주소로 풀고 본문 300자 미만이면 쓸 재료가 없으므로 건너뜀
+            try:
+                from googlenewsdecoder import gnewsdecoder; link=gnewsdecoder(link).get('decoded_url') or link
+            except Exception: pass
+            pn=strip(it.findtext('source')) or f['name']; desc=body_of(link,'')
+            if len(desc)<300: continue
+            title=re.sub(r'\s*[-–]\s*'+re.escape(pn)+r'\s*$','',title)
         loc=locate(title+' '+desc)
         if (a.paper=='songan')!=bool(loc): continue
         try: pub=email.utils.parsedate_to_datetime(it.findtext('pubDate')).astimezone(KST)
         except Exception: pub=datetime.datetime.now(KST)
-        items.append((pub,h,f['name'],link,title,desc,loc,photo_of(ET.tostring(it,encoding='unicode'))))
+        items.append((pub,h,(pn+' 보도 종합') if f.get('need_body') else f['name'],link,title,desc,loc,photo_of(ET.tostring(it,encoding='unicode'))))
 items.sort(key=lambda x:x[0],reverse=True); out=[]
 base=60 if a.slot=='am' else 70
 used={}
 items.sort(key=lambda x:not x[7])   # 사진 있는 자료 먼저(같은 조건이면 최신순 유지)
 for pub,h,src,link,title,desc,loc,img in items[:a.max]:
     b=body_of(link,desc); sec=section(title+' '+desc)
-    e={'section':sec,'title':title[:60],'summary':summarize(title,b),'body':b,'published_at':pub.isoformat(timespec='seconds'),'source':f'{src} 보도자료'}
+    e={'section':sec,'title':title[:60],'summary':summarize(title,b),'body':b,'published_at':pub.isoformat(timespec='seconds'),'source':src if src.endswith('종합') else f'{src} 보도자료'}
     if img: e.update({'image':img,'image_alt':title[:100],'image_credit':f'{src} 제공'})
     if a.paper=='songan': e.update(loc)
     else:
