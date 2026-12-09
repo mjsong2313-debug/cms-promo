@@ -4,11 +4,11 @@
  songan: 서울·경기·인천 지역 기사만 / myeongju: 그 외 전국 기사.
  선택: SUMMARY_API_URL(+SUMMARY_API_KEY, SUMMARY_MODEL) = OpenAI 호환(로컬 Ollama 등) 요약기. 없으면 앞 문장 발췌.
 """
-import sys,os,re,json,hashlib,argparse,datetime,html,urllib.request,xml.etree.ElementTree as ET,email.utils
+import time,sys,os,re,json,hashlib,argparse,datetime,html,urllib.request,xml.etree.ElementTree as ET,email.utils
 sys.path.insert(0,os.path.dirname(__file__)); from regions import locate
 HERE=os.path.dirname(os.path.abspath(__file__)); KST=datetime.timezone(datetime.timedelta(hours=9))
 ap=argparse.ArgumentParser(); ap.add_argument('paper'); ap.add_argument('--max',type=int,default=5); ap.add_argument('--out',required=True); ap.add_argument('--slot',default='am'); ap.add_argument('--feeds',default=f'{HERE}/feeds.json'); ap.add_argument('--no-mark',action='store_true')
-a=ap.parse_args()
+a=ap.parse_args(); T0=time.time()
 UA={'User-Agent':'Mozilla/5.0 (compatible; news-bot)'}
 def get(url,t=12): return urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=t).read()
 seen_p=f'{HERE}/state/seen.json'; seen=set(json.load(open(seen_p))) if os.path.exists(seen_p) else set()
@@ -51,6 +51,7 @@ for f in json.load(open(a.feeds))['feeds']:
         if h in seen or not title: continue
         txt = title + ' ' + desc
         if len(re.findall(r'[가-힣]', txt)) < 0.3 * max(1, len(re.sub(r'[\s\W\d_]', '', txt))): continue   # 한글 아닌 외신·영문 보도자료는 한국어 신문에 싣지 않는다(언어 불일치 방지)
+        if f.get('need_body') and time.time()-T0>150: continue   # 군 소식 수집은 총 150초까지만
         if f.get('need_body'):   # 군 소식(구글뉴스 목록): 원문 주소로 풀고 본문 300자 미만이면 쓸 재료가 없으므로 건너뜀
             try:
                 from googlenewsdecoder import gnewsdecoder; link=gnewsdecoder(link).get('decoded_url') or link
