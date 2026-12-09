@@ -51,3 +51,4 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - `shorts/agency/build_busan.py` → `shorts/ready/busan_tt.mp4` (14.9초, 무음). 사진 `shorts/photos/bn_1~3.jpg`: Choi2451(CC0, 흰여울마을 2점), Cheolsoo87(CC BY-SA 4.0, 태종대 바다). Commons에 해녀촌 사진은 없어 글자카드로 처리.
 - 확인한 사실: 영도해녀촌=영도해녀문화전시관 1층(수산시장·길거리음식), 부산시티투어 그린라인 정류장(영도해녀촌→태종대), 전시관→태종대 차로 8분, 주소 동삼동 65-5. 영업시간·요금은 미확인이라 영상에서 뺐음(그린라인 수~일 운행만 표기).
 - 게시 전 확인: 태종대 가을철 입산통제(11/1~12/15, 날씨 따라) 안내 있음 → 12/15 이전 게시면 접근 문구 확인. TikTok/YouTube 곡은 각 플랫폼에서 넣을 것.
+- 12/9 게시: YouTube LagCr8V7-Dw (공개, 음악 Summer Smile = 오디오 보관함), TikTok(제한 없음 탭 Quick Slice, 게시 완료). 다음 편은 위 곡들과 다른 곡 사용.
