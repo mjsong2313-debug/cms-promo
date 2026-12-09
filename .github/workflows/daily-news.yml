@@ -46,10 +46,24 @@ jobs:
         run: python automation/news_sitemap_filter.py
       - name: 사이트 점검
         run: python automation/site_check.py || true
+      - name: 기사 쇼츠 제작(무음·사진 카드)
+        run: |
+          sudo apt-get install -y -qq fonts-noto-cjk >/dev/null
+          pip install -q pillow
+          python automation/news_short.py --max 2 || true
+      - name: 쇼츠 파일 보관(14일)
+        uses: actions/upload-artifact@v4
+        with: {name: news-shorts, path: 'shorts/news/2*/*.mp4', retention-days: 14, if-no-files-found: ignore}
+      - name: 쇼츠 유튜브 업로드(키 있을 때만)
+        env: {YT_CLIENT_ID: '${{ secrets.YT_CLIENT_ID }}', YT_CLIENT_SECRET: '${{ secrets.YT_CLIENT_SECRET }}', YT_REFRESH_TOKEN: '${{ secrets.YT_REFRESH_TOKEN }}'}
+        run: |
+          [ -n "$YT_REFRESH_TOKEN" ] || { echo "YT 키 없음: 업로드 건너뜀"; exit 0; }
+          pip install -q google-api-python-client google-auth
+          python automation/youtube_upload.py shorts/news/meta.jsonl shorts/news --limit 4 || true
       - name: 커밋·푸시
         run: |
           git config user.name "news-bot"; git config user.email "bot@users.noreply.github.com"
-          git add songan-demo hangyeol-demo automation/state
+          git add songan-demo hangyeol-demo automation/state shorts/news/done.json shorts/news/meta.jsonl shorts/news/meta.jsonl.done
           git diff --cached --quiet || (git commit -qm "자동 게재 $(date -u +%F) $SLOT" && git push)
       - name: IndexNow 알림
         run: sleep 90; python automation/indexnow_ping.py || true
