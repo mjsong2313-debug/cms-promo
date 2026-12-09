@@ -10,7 +10,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); KST=datetime.timezone(datetime.
 ap=argparse.ArgumentParser(); ap.add_argument('paper'); ap.add_argument('--max',type=int,default=5); ap.add_argument('--out',required=True); ap.add_argument('--slot',default='am'); ap.add_argument('--feeds',default=f'{HERE}/feeds.json'); ap.add_argument('--no-mark',action='store_true')
 a=ap.parse_args()
 UA={'User-Agent':'Mozilla/5.0 (compatible; news-bot)'}
-def get(url,t=25): return urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=t).read()
+def get(url,t=12): return urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=t).read()
 seen_p=f'{HERE}/state/seen.json'; seen=set(json.load(open(seen_p))) if os.path.exists(seen_p) else set()
 strip=lambda s:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',s or ''))).strip()
 SEC=[('스포츠',r'야구|축구|농구|배구|골프|올림픽|선수|대회 우승|리그'),('정치',r'국회|대통령|정당|의원|선거|국정'),('경제',r'매출|투자|계약|출시|주가|수출|금융|은행|보험|기업|펀드|시장|판매|M&A|특허|인증'),('문화',r'공연|전시|출간|영화|음악|도서|축제|웹툰|미술|박물관|콘서트'),('사회',r'.')]
@@ -42,7 +42,9 @@ items=[]
 for f in json.load(open(a.feeds))['feeds']:
     try: root=ET.fromstring(get(f['url']))
     except Exception as e: print('피드 실패',f['name'],e,file=sys.stderr); continue
-    for it in root.iter('item'):
+    its=list(root.iter('item'))
+    if f.get('need_body'): its=its[:6]   # 군 소식은 본문을 하나씩 열어야 해서 피드당 최신 6건만(실행 시간 제한)
+    for it in its:
         g=lambda k:(it.findtag(k) if hasattr(it,'findtag') else it.findtext(k)) or ''
         link=it.findtext('link') or ''; title=strip(it.findtext('title')); desc=strip(it.findtext('description'))
         h=hashlib.sha1((link or title).encode()).hexdigest()[:16]
