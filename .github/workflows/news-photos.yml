@@ -1,0 +1,22 @@
+name: news-photos
+on:
+  push:
+    branches: [main]
+    paths: ['assets/news/*/photos.txt']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - run: python3 automation/fetch_news_photos.py
+      - name: 받은 사진 저장
+        if: always()
+        run: |
+          git config user.name "photo-bot"; git config user.email "photo-bot@users.noreply.github.com"
+          git add assets/news
+          git diff --cached --quiet && exit 0
+          git commit -m "보도사진 저장"
+          git pull --rebase && git push

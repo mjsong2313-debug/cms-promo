@@ -1,0 +1,2 @@
+mbus_photo https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612100803018230
+dust_photo http://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000155/경기도._ⓒ_경기도청.jpg
