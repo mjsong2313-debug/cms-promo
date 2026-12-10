@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """migration/<site>.json 의 사진 URL을 내려받아 migration/photos/<site>/ 에 저장하고
-<site>.local.json(image=/uploads/migrated/<site>/파일) 과 photo_report.csv 를 만든다. 네트워크가 열린 곳(GitHub Actions·PC·서버)에서 실행."""
+<site>.local.json(image=/uploads/mig-<site>-…(엔진 uploads 폴더는 하위 폴더 불가)) 과 photo_report.csv 를 만든다. 네트워크가 열린 곳(GitHub Actions·PC·서버)에서 실행."""
 import json, os, sys, urllib.request, urllib.parse, hashlib, csv, time
 from concurrent.futures import ThreadPoolExecutor
 here = os.path.dirname(os.path.abspath(__file__))
@@ -21,9 +21,9 @@ for site in sys.argv[1:] or ['songan', 'myeongju']:
                 data = urllib.request.urlopen(req, timeout=15).read(); n = len(data)
                 ext = next((e for m, e in MAGIC.items() if data.startswith(m)), None)
                 if not ext or n < 5000: res = 'not-image-or-tiny'; break
-                fn = f'{i:03d}-{hashlib.md5(u.encode()).hexdigest()[:8]}.{ext}'
+                fn = f'mig-{site}-{i:03d}-{hashlib.md5(u.encode()).hexdigest()[:8]}.{ext}'
                 open(os.path.join(d, fn), 'wb').write(data)
-                it['image'] = f'/uploads/migrated/{site}/{fn}'; res = 'ok'; break
+                it['image'] = f'/uploads/{fn}'; res = 'ok'; break
             except Exception as e:
                 res = 'err:' + type(e).__name__; time.sleep(1)
         if res != 'ok': it['image'] = ''
