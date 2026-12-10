@@ -55,3 +55,9 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 
 ## 12/9 저녁 게시
 - A: an09 호텔 세금(뉴스 근거 카드 제외, 12초, TikTok 곡 Keys to the City, AI 라벨 ON). T: sm_tt(곡 Supernova/aespa). 설명란에 '@'·해시태그 쓰면 편집기가 문구를 중복시킴 → '@' 빼고 해시태그 생략. AI 스위치는 설정 '펼치기' 안. 오류 화면 시 새 탭.
+
+## 12/10 HiKR Ground 편 (YouTube)
+- `shorts/agency/build_hikr.py` → `shorts/ready/hikr_tt.mp4` (9.1초, 무음). 사진 `shorts/photos/hikr_1,3,4(4r=회전본).jpg` (Zero guk, CC BY-SA 2.0 KR — 영상·설명에 표기). 2번 사진은 Commons 429(요청 제한)로 못 받음. upload.wikimedia.org 허용 후 curl 가능, 연속 요청 시 429 → 간격 두고 재시도.
+- YouTube guFewEE_sVg (공개, 음악 Statement=오디오 보관함, 고정 댓글 완료). 업로드 때 설명이 비어 저장됨 → 편집 페이지에서 채움(업로드 창 설명 입력 후 확인할 것).
+- 확인한 사실: 무료, 40 Cheonggyecheon-ro, 종각역 1호선 5번 출구 도보 약 2분, 1·5층 매일 10~20시 / 2~4층 화~일 10~20시(VisitKorea). 게시 전 공식 사이트 재확인 안내를 설명에 넣음.
+- TikTok: 글자카드(T)라 번갈아 규칙상 다음은 A(애니메이션) 올린 뒤 게시. 곡은 TikTok 안에서 추가(무음 출력).
