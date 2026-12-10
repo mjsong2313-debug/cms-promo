@@ -32,7 +32,10 @@ def call(title, body, source):
 nums = lambda s: set(re.findall(r'\d[\d,.]*', s))
 def main(p):
     items = json.load(open(p, encoding='utf8')); done = kept = 0
-    if not KEY and not os.environ.get('REWRITE_MOCK'): print('rewrite: API 키 없음 → 원문 그대로 통과(보도자료 표기 유지)'); return
+    if not KEY and not os.environ.get('REWRITE_MOCK'):
+        # 대표 결정(12/10): 보도자료 원문 그대로의 게재는 줄이고 편집국이 다시 쓴 기사 중심으로 간다. 키가 없으면 원문 게재를 건너뛴다(RAW_PASS=1 이면 예전처럼 통과).
+        if os.environ.get('RAW_PASS') == '1': print('rewrite: API 키 없음 → 원문 그대로 통과(보도자료 표기 유지)'); return
+        json.dump([], open(p, 'w', encoding='utf8')); print(f'rewrite: API 키 없음 → 원문 {len(items)}건 게재 건너뜀(직접 작성 기사만 게재)'); return
     cap = int(os.environ.get('REWRITE_MAX') or 4)   # 한 번에 새로 쓰는 기사 수 상한(대량 생성 오인 방지, 구글 scaled content 정책)
     for it in items:
         if done >= cap: kept += 1; continue
