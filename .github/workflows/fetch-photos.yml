@@ -1,0 +1,17 @@
+name: fetch-photos
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 migration/fetch_photos.py
+      - name: 결과를 migration-photos 브랜치에 저장
+        run: |
+          git config user.name "photo-bot"; git config user.email "photo-bot@users.noreply.github.com"
+          git checkout -B migration-photos
+          git add migration
+          git commit -m "migration photos" || echo none
+          git push -f origin migration-photos
