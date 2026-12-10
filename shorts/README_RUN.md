@@ -71,3 +71,8 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 ## 12/10 저녁 게시
 - A: an33 설날 2027(short33, 곡 Mere Wax, AI 라벨 ON; 월력요항 확인, '대중교통·궁 미발표' 카드는 제외). T: hikr_tt(곡 Tailgate Riff).
 - 다음: A → ive_tt(T). 애니메이션 6~9·33 게시 완료. short02는 1330 운영시간 표기(07~24시)가 틀릴 수 있어 쓰지 않음(영어 24시간, 프로젝트 문서 K-ETA_1330 12/2).
+
+## 12/10 밤 추가
+- TikTok: A an34 인천 당일치기(곡 Sunrise, AI 라벨 ON), T ive_tt(곡 I AM/IVE, 검색어 "I AM IVE"가 결과 나옴, 라벨 OFF). 다음: A → T(새 소속사 편 #6).
+- YouTube: short34 인천(WO5cmG3sd_4 추정, 제목 "Seoul to Incheon Day Trip…", 공개). 고정 댓글·썸네일 미적용.
+- 블로그 K-pop 소속사 글 게시 + 허브 페이지 30번째 링크 추가(허브 169편, 사이드바 문구는 168로 남아 있음).
