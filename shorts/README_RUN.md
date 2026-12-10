@@ -67,3 +67,7 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - YouTube VlYffLWDnHY (공개, 음악 Jazz In Paris, 고정 댓글, 썸네일). 사실: 4-5 Samseong-ro 146-gil, 청담역 7호선(visitgangnam.net, 강남구청). 출구 번호는 공식 미확인이라 안 씀.
 - 소속사 편은 번호(#n) + 재생목록 "How to Get to K-pop Agencies in Seoul"(HYBE·JYP·YG·SM·IVE 담음)에 추가할 것. 다음 #6.
 - Commons 429 시: 30~60초 간격, User-Agent는 일반 이름(SeoulByLocalsBot/1.0)만(이메일 넣지 않음).
+
+## 12/10 저녁 게시
+- A: an33 설날 2027(short33, 곡 Mere Wax, AI 라벨 ON; 월력요항 확인, '대중교통·궁 미발표' 카드는 제외). T: hikr_tt(곡 Tailgate Riff).
+- 다음: A → ive_tt(T). 애니메이션 6~9·33 게시 완료. short02는 1330 운영시간 표기(07~24시)가 틀릴 수 있어 쓰지 않음(영어 24시간, 프로젝트 문서 K-ETA_1330 12/2).
