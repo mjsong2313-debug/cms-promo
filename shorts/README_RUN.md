@@ -61,3 +61,9 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - YouTube guFewEE_sVg (공개, 음악 Statement=오디오 보관함, 고정 댓글 완료). 업로드 때 설명이 비어 저장됨 → 편집 페이지에서 채움(업로드 창 설명 입력 후 확인할 것).
 - 확인한 사실: 무료, 40 Cheonggyecheon-ro, 종각역 1호선 5번 출구 도보 약 2분, 1·5층 매일 10~20시 / 2~4층 화~일 10~20시(VisitKorea). 게시 전 공식 사이트 재확인 안내를 설명에 넣음.
 - TikTok: 글자카드(T)라 번갈아 규칙상 다음은 A(애니메이션) 올린 뒤 게시. 곡은 TikTok 안에서 추가(무음 출력).
+
+## 12/10 IVE(스타쉽) 편 — 소속사 시리즈 #5
+- `shorts/agency/build_ive.py` → `shorts/ready/ive_tt.mp4`(11.3초, 무음, TikTok 글자카드 대기: hikr_tt 다음). TikTok 곡은 검색창에서 IVE.
+- YouTube VlYffLWDnHY (공개, 음악 Jazz In Paris, 고정 댓글, 썸네일). 사실: 4-5 Samseong-ro 146-gil, 청담역 7호선(visitgangnam.net, 강남구청). 출구 번호는 공식 미확인이라 안 씀.
+- 소속사 편은 번호(#n) + 재생목록 "How to Get to K-pop Agencies in Seoul"(HYBE·JYP·YG·SM·IVE 담음)에 추가할 것. 다음 #6.
+- Commons 429 시: 30~60초 간격, User-Agent는 일반 이름(SeoulByLocalsBot/1.0)만(이메일 넣지 않음).
