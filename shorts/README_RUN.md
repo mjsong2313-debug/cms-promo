@@ -86,3 +86,4 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - 12/11 유튜브: 쇼츠 14편 고정 댓글+설명란에 블로그 주소·제휴 링크 적용(프로젝트 문서 제휴링크_작성지침_20261211). TikTok 프로필 소개글에 블로그 주소 기재(링크 칸 없음).
 - T: fnc_tt 게시(곡 Pretty Boy/P1Harmony, AI 라벨 OFF, 설명에 link in bio). 다음: A → 애니메이션(short26~32 중 미게시 편, 예: 28 구글맵·30 택시·31 남이섬은 완료).
 - A: an27 서울역 짐보관(곡 Static Eclipse, AI 라벨 ON, link in bio). 다음: T → 글자카드(새 소속사 #7 또는 taxi/hybe 중 TikTok 미게시).
+- 12/11 #7 후보 조사: 큐브(성수 아차산로 83, 성수역 1번 출구 도보 약 5분 — Visit Seoul K-Star Road 페이지, 카페 CUBAKER 현재 영업 미확인). Commons에 큐브·플레디스·KQ·울림·판타지오 사옥 사진 없음(로고뿐) → 글자카드 제작 보류. 사진은 위키백과 영어판 로컬 파일 또는 AI 일러스트(표기)로만 가능.
