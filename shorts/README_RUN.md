@@ -76,3 +76,8 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - TikTok: A an34 인천 당일치기(곡 Sunrise, AI 라벨 ON), T ive_tt(곡 I AM/IVE, 검색어 "I AM IVE"가 결과 나옴, 라벨 OFF). 다음: A → T(새 소속사 편 #6).
 - YouTube: short34 인천(WO5cmG3sd_4 추정, 제목 "Seoul to Incheon Day Trip…", 공개). 고정 댓글·썸네일 미적용.
 - 블로그 K-pop 소속사 글 게시 + 허브 페이지 30번째 링크 추가(허브 169편, 사이드바 문구는 168로 남아 있음).
+
+## 12/11 FNC 편 — 소속사 시리즈 #6
+- `shorts/agency/build_fnc.py` → `shorts/ready/fnc_tt.mp4`(13.2초, 무음, TikTok 글자카드 대기. 곡은 TikTok 검색창에서 P1Harmony, AI 라벨 OFF).
+- YouTube 6SCpMlpKpF8 (공개, 음악 If I Had a Chicken, 썸네일, 재생목록, 고정 댓글). 블로그 소속사 글에 FNC 항목 추가.
+- 사실: 46 Dosan-daero 85-gil. Visit Seoul=압구정로데오역 2번 출구 약 970m·일반 비공개 / Visit Gangnam=청담역 7호선. 다음 #7.
