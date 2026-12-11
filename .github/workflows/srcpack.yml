@@ -1,0 +1,22 @@
+name: srcpack
+# 정책브리핑 보도자료 원문(첨부 PDF 텍스트)을 automation/src/<날짜>/ 에 저장. 기사 작성의 재료.
+on:
+  workflow_dispatch:
+    inputs:
+      first: {description: 시작 페이지, default: '1'}
+      last: {description: 끝 페이지, default: '5'}
+      cap: {description: 최대 건수, default: '80'}
+concurrency: {group: srcpack, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q poppler-utils
+      - run: python3 automation/srcpack.py ${{ inputs.first }} ${{ inputs.last }} ${{ inputs.cap }}
+      - name: 저장
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add automation/src
+          git diff --cached --quiet || (git commit -m "보도자료 원문 수집 ${{ inputs.first }}-${{ inputs.last }}" && git pull -q --rebase && git push)
