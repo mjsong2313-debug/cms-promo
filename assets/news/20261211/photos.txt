@@ -2,3 +2,7 @@ ghpay_photo https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/2026121004410
 ghpay_photo2 https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261210044106254693223.webp
 atopy_photo https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/2026121004264833138953.webp
 coldkit_photo https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001708841&attachFileDetailSeq=0
+westwomen_photo https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202406140852252750
+onnuri_photo https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202511170953453220
+coldill_photo https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000155/3.jpg
+forest_photo https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202405/20240531102619919906213.jpg
