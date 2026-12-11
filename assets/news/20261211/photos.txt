@@ -3,4 +3,8 @@ coldkit_photo https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_
 westwomen_photo https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202406140852252750
 expo_booth https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001708614&attachFileDetailSeq=0
 expo_2 https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001708615&attachFileDetailSeq=4
-hanpa_kit https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612101944250680
+robotland https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001708602&attachFileDetailSeq=0
+mbus https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001708398&attachFileDetailSeq=0
+gnyang https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001708395&attachFileDetailSeq=0
+child_award https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001708394&attachFileDetailSeq=0
+venture https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001708185&attachFileDetailSeq=0
