@@ -1,0 +1,4 @@
+ghpay_photo https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261210044105121538999.webp
+ghpay_photo2 https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261210044106254693223.webp
+atopy_photo https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/2026121004264833138953.webp
+coldkit_photo https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001708841&attachFileDetailSeq=0
