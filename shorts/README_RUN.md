@@ -95,3 +95,5 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - `shorts/agency/build_cube.py` → `shorts/ready/cube_tt.mp4`(11.3초, 무음, TikTok 글자카드 대기: 저녁 게시. 곡은 TikTok 검색창에서 i-dle, AI 라벨 OFF).
 - TikTok 설명: How to get to CUBE Entertainment (i-dle, PENTAGON): Line 2 Seongsu Station, Exit 1, about 5 min walk (Visit Seoul). 83 Achasan-ro. It is an office, view from outside. Photos: LERK (CC BY-SA 4.0), Crossmr (CC BY-SA 3.0). Guide: link in bio
 - YouTube RwqHEJ9Tvrs (공개, 음악 Bike Rides, 썸네일, 재생목록, 고정 댓글). 블로그 소속사 글에 CUBE 추가. 다음 #8.
+
+- 음악 반복 금지: 올리기 전 직전 게시물의 음원을 확인하고 다른 곡을 고른다(유튜브·틱톡 각각). 사용한 곡명은 posted.json 항목의 "music"에 적는다. (직전 사용: 틱톡 Sunrise, 유튜브 Spring In My Step)
