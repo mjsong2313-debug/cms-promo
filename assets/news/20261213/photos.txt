@@ -1,5 +1,4 @@
 jemulpo https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612130825332250
-jemulpo2 https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001709613&attachFileDetailSeq=0
 dads https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001709625&attachFileDetailSeq=0
 carbon https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001709605&attachFileDetailSeq=0
 design https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612130823321280
@@ -8,12 +7,10 @@ libparty https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/2026120809265093
 arbor1 https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261208103551443935159.webp
 arbor2 https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/2026120810355364888759.webp
 realtor https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261211031558512704673.webp
-roadice https://www.mois.go.kr/frt/sub/popup/getImage/screen.do?atchFileId=FILE_00083215ag-ggU3&fileSn=0
 csat https://www.moe.go.kr/board/x_free/upload/20251114/IMG_105824.jpg
 paldang https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/201910/20191014104104308284181.jpg
-farm https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202207/20220719105404551853663.jpg
-farm2 https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202207/20220719105404556770006.jpg
 cup https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202504080952044540
 suicide_ic https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202107091605466590
 er https://www.mohw.go.kr/galleryImgView.es?bid=0003&list_no=379307&seq=1
 recycle https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202503111004422670
+libmain https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261208092651898218445.webp
