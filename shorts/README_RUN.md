@@ -99,3 +99,5 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - 음악 반복 금지: 올리기 전 직전 게시물의 음원을 확인하고 다른 곡을 고른다(유튜브·틱톡 각각). 사용한 곡명은 posted.json 항목의 "music"에 적는다. (직전 사용: 틱톡 Digital Horizon, 유튜브 Beat Your Competition)
 - 12/13 JYP 재제작(agency/build_jyp_v2.py): YouTube oc2kTPrkTIc(Retro), TikTok 7718701834998664455(Quick Slice). 옛 BSBJ1rTQL90·옛 TikTok은 비공개.
 - 길찾기 쇼츠 규칙(대표 12/13 '화면 멈춤' 지적): 모든 장면이 움직여야 함(정지 글자카드 금지). 안내하는 출구와 다른 출구 번호가 보이는 사진 금지, 사진이 없으면 도형 안내판으로.
+- 12/13 채널 정리(대표 승인): YouTube 재생목록 5개 = K-pop Agencies / Getting Around Korea(교통) / Seoul Food and Markets / Busan Travel Guides / Korea Sights, Festivals and Travel Tips. 새 업로드는 해당 재생목록에 꼭 담는다(부산 교통·시장은 두 곳).
+- 올리기 전 같은 주제가 이미 공개돼 있는지 확인(중복 게시 금지). 12/13 중복이라 비공개: rkIzkJ0UcyM, T4DUlOheGkc, WO5cmG3sd_4, tpg99m4rWe4, hcVcgUe08K0, S3dy_hIrktk.
