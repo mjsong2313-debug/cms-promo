@@ -20,3 +20,6 @@ an34_incheon|TikTok: Sunrise (Official Sound Studio)
 ive_agency|TikTok: I AM (IVE)
 e_arrival_card|TikTok: Late Spring (Official Sound Studio)
 an29_hangangbus|TikTok: Jingle Bells (Official Sound Studio)
+
+an19_hallasan_winter|TikTok: Swaggy Christmas (Official Sound Studio)
+cube_agency|TikTok: Queencard (i-dle)

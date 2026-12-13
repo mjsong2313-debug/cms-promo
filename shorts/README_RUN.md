@@ -101,3 +101,6 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - 길찾기 쇼츠 규칙(대표 12/13 '화면 멈춤' 지적): 모든 장면이 움직여야 함(정지 글자카드 금지). 안내하는 출구와 다른 출구 번호가 보이는 사진 금지, 사진이 없으면 도형 안내판으로.
 - 12/13 채널 정리(대표 승인): YouTube 재생목록 5개 = K-pop Agencies / Getting Around Korea(교통) / Seoul Food and Markets / Busan Travel Guides / Korea Sights, Festivals and Travel Tips. 새 업로드는 해당 재생목록에 꼭 담는다(부산 교통·시장은 두 곳).
 - 올리기 전 같은 주제가 이미 공개돼 있는지 확인(중복 게시 금지). 12/13 중복이라 비공개: rkIzkJ0UcyM, T4DUlOheGkc, WO5cmG3sd_4, tpg99m4rWe4, hcVcgUe08K0, S3dy_hIrktk.
+
+## 12/13 밤 게시
+- A: an19 한라산 겨울(곡 Swaggy Christmas, AI 라벨 ON; 예약·신분증 카드는 공식 확인 못 해 제외). T: cube_tt(곡 Queencard/i-dle). 다음: A → T(새 글자카드 필요 여부 ready/ 확인).
