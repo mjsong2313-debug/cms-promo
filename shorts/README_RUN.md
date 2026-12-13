@@ -110,3 +110,9 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - 옛 판 10개는 '나만 보기'(음악 없음·글자 표지). 서울역 짐보관은 12/11 영상이 있어 옛 글자판만 내림.
 - 원본: 인물 표지판 = 바탕화면\영어쇼츠_유튜브\스토리영상_킹컷_20261121\고도화완성_강한움직임\쇼츠NN편_고도화.mp4 (설명문은 meta_14_43.txt). 이번 재게시에는 이 판을 썼다(업로드용_압축 판은 쓰지 않음). 재게시는 번갈아 순서(posted.json)에 넣지 않는다.
 - 해시태그는 설명 본문을 execCommand로 넣은 뒤 키 입력(type)으로 치면 중복되지 않는다.
+
+## 12/13 올리브영 Top10 2편 (shorts/oy_top10.py, 사진 shorts/oy_assets = ChatGPT 생성 장면, 제품 없음)
+- 블로그: https://seoulbylocals.blogspot.com/2026/12/olive-young-global-top-orders-10-items.html
+- YouTube 공개: 1편 YnSkp59tC30(Statement), 2편 Rw74TtPm7PE(If I Had a Chicken), AI 사용 '예', 재생목록 Korea Sights.
+- TikTok: 1편(Jingle Bells), 2편(Digital Horizon), AI 라벨 ON. 캡션에 '#10' 같은 # 숫자를 쓰면 문구가 중복된다.
+- 순위는 대표님이 준 12/13 목록, 가격 10개는 상품 페이지에서 확인. 가격·순위 바뀌면 ITEMS·DATE 수정 후 재생성.
