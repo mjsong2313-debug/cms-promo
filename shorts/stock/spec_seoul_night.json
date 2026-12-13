@@ -1,0 +1,102 @@
+{
+ "voice": "/home/claude/work/night/voice.mp3",
+ "out": "/home/claude/work/night/seoul_night_3_free.mp4",
+ "work": "/home/claude/work/night/tmp",
+ "dur": 23.4,
+ "segments": [
+  {
+   "src": "/home/claude/work/night/ph/jamsu.jpg",
+   "start": 0,
+   "end": 3.8,
+   "x0": 0.75,
+   "dx": -0.3,
+   "note": "Banpo / Jamsu Bridge - Photo: Shiwon Cho, public domain"
+  },
+  {
+   "src": "/home/claude/work/night/ph/naksan.jpg",
+   "start": 3.8,
+   "end": 9.3,
+   "x0": 0.2,
+   "dx": 0.6,
+   "note": "Naksan Park - Photo: Choism97, CC BY-SA 4.0"
+  },
+  {
+   "src": "/home/claude/work/night/src/29918215.mp4",
+   "start": 9.3,
+   "end": 14.8,
+   "ss": 10,
+   "note": "Han River near Eungbong (not the summit view) - Pexels"
+  },
+  {
+   "src": "/home/claude/work/night/ph/jamsu.jpg",
+   "start": 14.8,
+   "end": 20.7,
+   "x0": 0.15,
+   "dx": 0.6,
+   "note": "Banpo / Jamsu Bridge - Photo: Shiwon Cho, public domain"
+  },
+  {
+   "src": "/home/claude/work/night/src/29918215.mp4",
+   "start": 20.7,
+   "end": 23.4,
+   "ss": 30,
+   "note": "Han River, Seoul - Video: Pexels"
+  }
+ ],
+ "captions": [
+  [
+   0,
+   2.2,
+   "Seoul at night.\nTOTALLY FREE!",
+   82
+  ],
+  [
+   2.2,
+   3.8,
+   "3 spots",
+   82
+  ],
+  [
+   3.8,
+   6.6,
+   "1. Naksan Park",
+   72
+  ],
+  [
+   6.6,
+   9.3,
+   "Walk the old city wall\nas the city lights up",
+   56
+  ],
+  [
+   9.3,
+   11.9,
+   "2. Eungbong Mountain",
+   68
+  ],
+  [
+   11.9,
+   14.8,
+   "Short climb,\nwide Han River view",
+   56
+  ],
+  [
+   14.8,
+   18.2,
+   "3. Banpo Hangang Park",
+   66
+  ],
+  [
+   18.2,
+   20.7,
+   "Sit by the river,\nenjoy the bridge lights",
+   56
+  ],
+  [
+   20.7,
+   23.4,
+   "Save this\nfor your trip",
+   78
+  ]
+ ]
+}
