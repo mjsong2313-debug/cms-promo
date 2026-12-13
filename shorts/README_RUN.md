@@ -97,3 +97,5 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - YouTube RwqHEJ9Tvrs (공개, 음악 Bike Rides, 썸네일, 재생목록, 고정 댓글). 블로그 소속사 글에 CUBE 추가. 다음 #8.
 
 - 음악 반복 금지: 올리기 전 직전 게시물의 음원을 확인하고 다른 곡을 고른다(유튜브·틱톡 각각). 사용한 곡명은 posted.json 항목의 "music"에 적는다. (직전 사용: 틱톡 Digital Horizon, 유튜브 Beat Your Competition)
+- 12/13 JYP 재제작(agency/build_jyp_v2.py): YouTube oc2kTPrkTIc(Retro), TikTok 7718701834998664455(Quick Slice). 옛 BSBJ1rTQL90·옛 TikTok은 비공개.
+- 길찾기 쇼츠 규칙(대표 12/13 '화면 멈춤' 지적): 모든 장면이 움직여야 함(정지 글자카드 금지). 안내하는 출구와 다른 출구 번호가 보이는 사진 금지, 사진이 없으면 도형 안내판으로.
