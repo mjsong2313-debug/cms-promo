@@ -80,3 +80,7 @@ for a in items:
         if len(arts)>4: sub=sub[:arts[-1]]+'</div></div>'; t=t[:k]+sub+t[e:]
         wr('index.html',t)
     print('added',nid,a['title'])
+
+# 첫 화면(메인·섹션 대표 기사·지역뉴스·날짜)을 최신 기사로 다시 채운다
+import subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'songan_front.py'), D], check=True)
