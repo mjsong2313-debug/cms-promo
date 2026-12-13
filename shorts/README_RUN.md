@@ -90,3 +90,8 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 
 ## 12/12
 - T: e-Arrival Card(`agency/build_eac.py`, `ready/eac_tt.mp4`, 곡 Late Spring, AI 라벨 OFF) → A: an29 한강버스 동절기(곡 Jingle Bells, AI 라벨 ON). 다음: T → 새 글자카드 소재 필요(기존 소재 모두 게시됨).
+
+## 12/13 CUBE(i-dle) 편 — 소속사 시리즈 #7
+- `shorts/agency/build_cube.py` → `shorts/ready/cube_tt.mp4`(11.3초, 무음, TikTok 글자카드 대기: 저녁 게시. 곡은 TikTok 검색창에서 i-dle, AI 라벨 OFF).
+- TikTok 설명: How to get to CUBE Entertainment (i-dle, PENTAGON): Line 2 Seongsu Station, Exit 1, about 5 min walk (Visit Seoul). 83 Achasan-ro. It is an office, view from outside. Photos: LERK (CC BY-SA 4.0), Crossmr (CC BY-SA 3.0). Guide: link in bio
+- YouTube RwqHEJ9Tvrs (공개, 음악 Bike Rides, 썸네일, 재생목록, 고정 댓글). 블로그 소속사 글에 CUBE 추가. 다음 #8.
