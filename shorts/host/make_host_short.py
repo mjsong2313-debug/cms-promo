@@ -40,12 +40,12 @@ def main(sp):
     for i,c in enumerate(cs):
         t=T*ws[i]/tot;n=max(1,round(t*FPS));p=f'{wd}/c{i}.png';card(c).save(p)
         z=f"1+0.06*on/{n}" if i%2==0 else f"1.06-0.06*on/{n}"
-        run(f'ffmpeg -y -loglevel error -loop 1 -i {p} -vf "zoompan=z=\'{z}\':d={n}:s={W}x{H}:fps={FPS},format=yuv420p" -frames:v {n} -c:v libx264 -preset veryfast -crf 20 {wd}/c{i}.mp4')
+        run(f'ffmpeg -y -loglevel error -loop 1 -i {p} -vf "zoompan=z=\'{z}\':d={n}:s={W}x{H}:fps={FPS},setsar=1,format=yuv420p" -frames:v {n} -c:v libx264 -preset veryfast -crf 20 {wd}/c{i}.mp4')
         lst.write(f"file 'c{i}.mp4'\n")
     lst.close()
     run(f'ffmpeg -y -loglevel error -f concat -safe 0 -i {wd}/l.txt -c copy {wd}/cards_v.mp4')
     run(f'ffmpeg -y -loglevel error -i {wd}/cards_v.mp4 -i {ra} -map 0:v -map 1:a -c:v copy -c:a aac -ar 44100 -ac 2 -shortest {wd}/cards_a.mp4')
-    run(f'ffmpeg -y -loglevel error -i {s["intro_video"]} -vf "scale={W}:{H},fps={FPS},format=yuv420p" -c:v libx264 -preset veryfast -crf 20 -c:a aac -ar 44100 -ac 2 {wd}/intro_v.mp4')
+    run(f'ffmpeg -y -loglevel error -i {s["intro_video"]} -vf "scale={W}:{H},setsar=1,fps={FPS},format=yuv420p" -c:v libx264 -preset veryfast -crf 20 -c:a aac -ar 44100 -ac 2 {wd}/intro_v.mp4')
     run(f'ffmpeg -y -loglevel error -i {wd}/intro_v.mp4 -i {wd}/cards_a.mp4 -filter_complex "[0:v][0:a][1:v][1:a]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 20 -c:a aac -ar 44100 -ac 2 {s["out"]}')
     if s.get('thumb'):
         run(f'ffmpeg -y -loglevel error -ss 1.0 -i {wd}/intro_v.mp4 -frames:v 1 {wd}/t.png')
