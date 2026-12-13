@@ -104,3 +104,9 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 
 ## 12/13 밤 게시
 - A: an19 한라산 겨울(곡 Swaggy Christmas, AI 라벨 ON; 예약·신분증 카드는 공식 확인 못 해 제외). T: cube_tt(곡 Queencard/i-dle). 다음: A → T(새 글자카드 필요 여부 ready/ 확인).
+
+## 12/13 밤 틱톡 재게시(음악·사진 표지)
+- 새로 게시(제한 없음 탭 곡, 기본 음량, AI 라벨 ON): 남이섬(Sunrise), 제주(Digital Horizon), DMZ(Future), 개성만두(Crystal Music Box), 화성(Quick Slice), 외국카드 키오스크(Digital Horizon), T-money(Future), 구글지도(Sunrise), HYBE(Crystal Music Box).
+- 옛 판 10개는 '나만 보기'(음악 없음·글자 표지). 서울역 짐보관은 12/11 영상이 있어 옛 글자판만 내림.
+- 원본: 인물 표지판 = 바탕화면\영어쇼츠_유튜브\스토리영상_킹컷_20261121\고도화완성_강한움직임\쇼츠NN편_고도화.mp4 (설명문은 meta_14_43.txt). 업로드용_압축 판은 글자카드라 쓰지 않는다.
+- 해시태그는 설명 본문을 execCommand로 넣은 뒤 키 입력(type)으로 치면 중복되지 않는다.
