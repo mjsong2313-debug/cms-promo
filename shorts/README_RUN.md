@@ -122,3 +122,6 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - TikTok 설명: PSY's agency (Gangnam Style!) P NATION: Line 3, Sinsa Station. 21 Nonhyeon-ro 151-gil. It is an office, view from outside. Guide: link in bio
 - YouTube o92MKX3nPRg (공개, 음악 Rain Fuse, 썸네일 shorts/thumbs/pnation.jpg, 재생목록, 고정 댓글).
 - 사실: visitgangnam.net/en/places/p-nation(신사역 3호선, 주소, PSY 설립), pnation.com(주소 일치). 출구·도보시간 공식 정보 없음 → 안 씀. 다음 #9 (Fantagio: Visit Gangnam 청담역 7호선).
+
+## 12/14 게시 중단 (대표 13:12 지시)
+- 이 저장소의 Seoul By Locals 게시·팔로우 작업은 중단, 매일 점검(읽기만)으로 전환. instagram_queue.md 도 중단 상태. 대표가 다시 지시하기 전에는 올리지 않는다.
