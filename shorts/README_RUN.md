@@ -116,3 +116,9 @@ photos/ 는 /mnt/user-data/uploads/Downloads/ 로 복사 (build_all.py 가 그 �
 - YouTube 공개: 1편 YnSkp59tC30(Statement), 2편 Rw74TtPm7PE(If I Had a Chicken), AI 사용 '예', 재생목록 Korea Sights.
 - TikTok: 1편(Jingle Bells), 2편(Digital Horizon), AI 라벨 ON. 캡션에 '#10' 같은 # 숫자를 쓰면 문구가 중복된다.
 - 순위는 대표님이 준 12/13 목록, 가격 10개는 상품 페이지에서 확인. 가격·순위 바뀌면 ITEMS·DATE 수정 후 재생성.
+
+## 12/14 P NATION(PSY) 편 — 소속사 시리즈 #8
+- `shorts/agency/build_pnation.py` → `shorts/ready/pnation_tt.mp4`(10.8초, 무음, TikTok 글자카드 대기. 곡은 TikTok 검색창에서 PSY, AI 라벨 OFF). 사진 없이 움직이는 안내 그래픽.
+- TikTok 설명: PSY's agency (Gangnam Style!) P NATION: Line 3, Sinsa Station. 21 Nonhyeon-ro 151-gil. It is an office, view from outside. Guide: link in bio
+- YouTube o92MKX3nPRg (공개, 음악 Rain Fuse, 썸네일 shorts/thumbs/pnation.jpg, 재생목록, 고정 댓글).
+- 사실: visitgangnam.net/en/places/p-nation(신사역 3호선, 주소, PSY 설립), pnation.com(주소 일치). 출구·도보시간 공식 정보 없음 → 안 씀. 다음 #9 (Fantagio: Visit Gangnam 청담역 7호선).
