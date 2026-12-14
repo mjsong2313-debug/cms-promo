@@ -2,3 +2,5 @@ gg_survey_panel80k http://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000
 gg_pine_wilt_winter http://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000155/3_%EC%86%8C%EB%82%98%EB%AC%B4_%EC%9E%AC%EC%84%A0%EC%B6%A9%EB%B3%91_%EB%B0%A9%EC%A0%9C_%EB%82%98%EB%AC%B4%EC%A3%BC%EC%82%AC._%E2%93%92_%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%B2%AD.jpg
 gg_fire_safety_measures http://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000155/1_1.jpg
 gg_visiting_reading http://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000154/4_1.jpg
+se_rail_plan5 https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261204014448071595805.webp
+gg_museum_barrierfree http://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/201401/20140127110508295937595.JPG
