@@ -7,7 +7,9 @@ A=Path(__file__).parent.parent/'shorts'/'oy_assets'
 PINS={ # 파일: (배경, 큰 제목, 작은 설명)
  'hub':('2.jpg','SEOUL\nTRAVEL\nGUIDES','All our guides on one page'),
  'gimpo':('4.jpg','GIMPO\nAIRPORT\nTO SEOUL','Subway, AREX or bus'),
- 'oliveyoung':('1.jpg','OLIVE\nYOUNG\nTOP 10','What global shoppers order')}
+ 'oliveyoung':('1.jpg','OLIVE\nYOUNG\nTOP 10','What global shoppers order'),
+ 'apps':('3.jpg','APPS TO\nINSTALL\nFOR SEOUL','Official and essential (2026)'),
+ 'airporthotels':('4.jpg','HOTELS NEAR\nINCHEON &\nGIMPO','Layovers and early flights')}
 F=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 out=Path(sys.argv[1]); out.mkdir(parents=True,exist_ok=True)
 for k,(bg,title,sub) in PINS.items():
