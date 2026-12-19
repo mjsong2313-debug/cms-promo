@@ -1,9 +1,0 @@
-in_steel https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612181636576330
-gg_road https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261218053106308679437.webp
-gg_build https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261218052655298909683.webp
-gg_water https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261218024049482298147.webp
-gg_emer https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261218024438188984839.webp
-gg_heal https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261216093723708751675.webp
-gg_gov https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/2026121603465538256052.webp
-gg_meal https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261217022214659922378.webp
-mj_zoo https://www.kdca.go.kr/atchmnfl/CrossEditor/binary/images/000029/KDCA_Photo_261216_No.1.jpg
