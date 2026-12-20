@@ -9,3 +9,4 @@ in_road https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fi
 sl_bus https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/EvaHDfDBpmHpGlsbkoUTVAKjiGhlQwAz.jpg
 sl_bell https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/HakInTCUucZYtUWNmQCmyvSamIAFkFGr.jpg
 sl_shop https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/QQwPwZTqxVlCYRSvMaZNwxLHzZRXZfZI.jpg
+# retry
