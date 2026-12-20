@@ -1,12 +1,9 @@
 gg_dc https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261218034105877345509.webp
 gg_jibang https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261218125848691874327.webp
-gg_1999 https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261218064235397163264.webp
 gg_semi https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261218105156374738158.webp
 in_toron https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612200823129590
 in_sosung https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612200821292070
-in_subsidy https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612200820177560
 in_road https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612180849137580
 sl_bus https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/EvaHDfDBpmHpGlsbkoUTVAKjiGhlQwAz.jpg
 sl_bell https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/HakInTCUucZYtUWNmQCmyvSamIAFkFGr.jpg
 sl_shop https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/QQwPwZTqxVlCYRSvMaZNwxLHzZRXZfZI.jpg
-# retry
