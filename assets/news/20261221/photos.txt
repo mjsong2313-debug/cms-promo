@@ -2,8 +2,6 @@ gg_construction_pact https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/2026
 seoul_creative_vote https://news.seoul.go.kr/gov/files/2026/12/6b248dadd25f22.76320573.png
 seoul_mvoting_event https://news.seoul.go.kr/gov/files/2026/12/6b24bec4c60d65.89228456.png
 ic_munhak_dome https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612161455366870
-gg_apt_energy https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000156/4_6.jpg
-gg_climate_ordinance_award https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261218105239345540617.webp
 seoul_drugfree_city https://mediahub.seoul.go.kr/uploads/mediahub/2026/12/felBFOOQlRyfbzrSnRSVphCzRuMHNdOm.jpg
 forest_pwd_chungbuk_1217 https://www.forest.go.kr/kfsweb/cmm/fms/getImage.do?atchFileId=CTGRY_00000000413854&fileSn=2
 forest_carbon_42nd https://www.forest.go.kr/kfsweb/cmm/fms/getImage.do?atchFileId=CTGRY_00000000413851&fileSn=1
