@@ -1,5 +1,4 @@
 ic_gyeongin_map https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612230904372430
 ic_naehang_view https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612221105076390
-gg_women_forum https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261222055049330879185.webp
 gg_ceramic_meet https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261222033808818441109.webp
 gg_pine_wilt https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261222013852494412260.webp
