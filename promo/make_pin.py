@@ -21,3 +21,19 @@ for k,(bg,title,sub) in PINS.items():
     d.text((500,1300),'seoulbylocals.blogspot.com',font=F(38),fill=(255,140,175),anchor='ma')
     d.text((500,1440),'AI-generated scene',font=F(26),fill=(255,255,255,230),anchor='ma',stroke_width=3,stroke_fill=(0,0,0,200))
     Image.alpha_composite(im,o).convert('RGB').save(out/f'{k}.jpg',quality=88)
+
+# --- 글자 전용 핀(사진 없음, 12/25 추가): 파일: (큰 제목, 작은 설명) ---
+TEXT_PINS={
+ 'sunrise2027':('NEW YEAR\nSUNRISE\nIN SEOUL','15 official spots, free\nJan 1, 2027'),
+ 'curamen':('CU RAMEN\nLIBRARY\nIN SEOUL','7 first-timer mistakes\nto avoid')}
+FB=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
+for k,(title,sub) in TEXT_PINS.items():
+    im=Image.new('RGB',(1000,1500),(15,27,56)); d=ImageDraw.Draw(im)
+    d.text((80,110),'SEOUL BY LOCALS',font=FB(34),fill=(214,80,80))
+    d.rectangle((80,165,200,170),fill=(214,80,80))
+    for i,t in enumerate(title.split('\n')): d.text((80,260+i*150),t,font=FB(122),fill='white')
+    for i,t in enumerate(sub.split('\n')): d.text((80,760+i*64),t,font=FB(46),fill=(190,205,230))
+    d.polygon([(0,1500),(0,1180),(260,1010),(480,1150),(700,930),(1000,1190),(1000,1500)],fill=(30,58,110))
+    d.text((80,1380),'Checked and dated | 2026',font=FB(30),fill=(200,215,240))
+    d.text((80,1430),'seoulbylocals.blogspot.com',font=FB(30),fill=(200,215,240))
+    im.save(out/f'{k}.jpg',quality=90)
