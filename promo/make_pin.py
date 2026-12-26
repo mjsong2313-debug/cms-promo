@@ -25,7 +25,9 @@ for k,(bg,title,sub) in PINS.items():
 # --- 글자 전용 핀(사진 없음, 12/25 추가): 파일: (큰 제목, 작은 설명) ---
 TEXT_PINS={
  'sunrise2027':('NEW YEAR\nSUNRISE\nIN SEOUL','15 official spots, free\nJan 1, 2027'),
- 'curamen':('CU RAMEN\nLIBRARY\nIN SEOUL','7 first-timer mistakes\nto avoid')}
+ 'curamen':('CU RAMEN\nLIBRARY\nIN SEOUL','7 first-timer mistakes\nto avoid'),
+ 'seven11':('7-ELEVEN\nIN KOREA\n7 MISTAKES','First-timer guide\nIce-cup hack, T-money'),
+ 'gs25':('GS25\nIN KOREA\n7 MISTAKES','First-timer guide\nExchange kiosks, payment')}
 FB=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 for k,(title,sub) in TEXT_PINS.items():
     im=Image.new('RGB',(1000,1500),(15,27,56)); d=ImageDraw.Draw(im)
