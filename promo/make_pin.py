@@ -27,7 +27,9 @@ TEXT_PINS={
  'sunrise2027':('NEW YEAR\nSUNRISE\nIN SEOUL','15 official spots, free\nJan 1, 2027'),
  'curamen':('CU RAMEN\nLIBRARY\nIN SEOUL','7 first-timer mistakes\nto avoid'),
  'seven11':('7-ELEVEN\nIN KOREA\n7 MISTAKES','First-timer guide\nIce-cup hack, T-money'),
- 'gs25':('GS25\nIN KOREA\n7 MISTAKES','First-timer guide\nExchange kiosks, payment')}
+ 'gs25':('GS25\nIN KOREA\n7 MISTAKES','First-timer guide\nExchange kiosks, payment'),
+ 'jejuwinter':('JEJU IN\nWINTER\n7 TRAPS','Dec 2026 - Feb 2027\nHallasan, ferries, car'),
+ 'gyeongju':('GYEONGJU\nKTX: 10 KM\nFROM TOWN','7 first-timer traps\nBus, free temples, tombs')}
 FB=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 for k,(title,sub) in TEXT_PINS.items():
     im=Image.new('RGB',(1000,1500),(15,27,56)); d=ImageDraw.Draw(im)
