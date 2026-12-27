@@ -22,6 +22,8 @@ for lst in glob.glob('assets/news/*/photos.txt'):
                 pics=[i for i in z.infolist() if i.filename.startswith('BinData/') and i.filename.lower().endswith(('.jpg','.jpeg','.png','.bmp')) and i.file_size>40_000]
                 if not pics: raise ValueError('첨부 안에 사진 없음')
                 raw=z.read(max(pics,key=lambda i:i.file_size))
+            if raw[:1]==b'<' or raw[:4]==b'\r\n\r\n': print('받은 내용',name,len(raw),raw[:300].decode('utf8','replace'))
+            elif raw[:2] not in (b'\xff\xd8',): print('머리',name,len(raw),raw[:16])
             im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'); im.save(out,quality=92)
             print('OK',out,im.size)
         except Exception as e: print('실패',name,e); fail+=1
