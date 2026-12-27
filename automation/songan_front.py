@@ -51,7 +51,8 @@ s, n1 = re.subn(r'(<div class="slides">\s*).*?</article>(?=\s*<button)', lambda 
 
 def block(m):
     name = re.search(r'\.html">([^<]+)</a></h2>', m.group(1)).group(1)
-    pool = [a for a in arts if a['sec'] == name]
+    top = {a['id'] for a in hero}   # 머리기사에 실은 것은 아래에서 뺀다
+    pool = [a for a in arts if a['sec'] == name and a['id'] not in top]
     if not pool:
         return m.group(0)
     lead = big(pool)[0]
@@ -62,7 +63,7 @@ s, n2 = re.subn(r'(<section class="block"[^>]*><div class="bh">(?:(?!</section>)
 
 def plain(m):
     n = m.group(2).count('<li>')
-    lis = ''.join(f'<li><a href="article/{a["id"]}.html">{esc(a["t"])}</a><span class="meta"><span class="cat">{a["sec"]}</span> {stamp(a)}</span></li>' for a in arts[:n])
+    lis = ''.join(f'<li><a href="article/{a["id"]}.html">{esc(a["t"])}</a><span class="meta"><span class="cat">{a["sec"]}</span> {stamp(a)}</span></li>' for a in [x for x in arts if x not in hero][:n])
     return m.group(1) + lis + '</ul>'
 
 s, n3 = re.subn(r'(<ul class="plain">)(.*?)</ul>', plain, s, count=1, flags=re.S)
