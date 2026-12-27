@@ -1,6 +1,2 @@
-ph_gg_fire https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261223035222302297930.webp
-ph_gg_budget https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261223095023163473565.webp
-ph_gg_newyear https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261223095023797938728.webp
 ph_gg_gtx https://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_FILEZ/202612/20261204014448630517554.webp
 ph_gg_hygiene https://gnews.gg.go.kr/UP_FILES/_UP_BS_FILEZ/201811/1.자료사진－경기도민생특사경단속모습.jpg
-# retry
