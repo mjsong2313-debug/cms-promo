@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+raise SystemExit("그래픽 사용 금지(대표 12/27 지시): 기사에는 실사진만 씁니다. 사진이 없으면 올리지 않습니다.")
 """직접 쓴 기사용 그래픽(대표사진). 사용: news_card.py 출력.jpg 신문명 제목 '항목|값' ..."""
 import sys
 from PIL import Image,ImageDraw,ImageFont
