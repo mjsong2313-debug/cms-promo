@@ -25,7 +25,7 @@ for lst in glob.glob('assets/news/*/photos.txt'):
                 raw=z.read(max(pics,key=lambda i:i.file_size))
             im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
             if im.width<400: raise ValueError(f'너무 작음(로고 가능성) {im.size}')
-            im.save(out,quality=92)
+            im.thumbnail((1600,1600)); im.save(out,quality=90)
             print('OK',out,im.size)
         except Exception as e: print('실패',name,e); fail+=1
 sys.exit(1 if fail else 0)

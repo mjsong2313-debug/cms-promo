@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""그래픽을 실사진으로 교체. 사용: swap_photos.py 지도.json  [{"date","old","new","credit","caption","alt","site"}]"""
+"""그래픽을 실사진으로 교체. 사용: swap_photos.py 지도.json  [{"old":"날짜/이름","new":"날짜/이름",credit,caption,alt,site}]"""
 import glob,html,json,re,sys
 for m in json.load(open(sys.argv[1],encoding='utf8')):
-    old=f"assets/news/{m['date']}/{m['old']}.jpg"; new=f"assets/news/{m['date']}/{m['new']}.jpg"
+    old=f"assets/news/{m['old']}.jpg"; new=f"assets/news/{m['new']}.jpg"
     for f in glob.glob(m['site']+'/**/*',recursive=True):
         if not f.endswith(('.html','.json','.xml','.js')): continue
         s=open(f,encoding='utf8').read()
