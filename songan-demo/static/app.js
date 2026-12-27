@@ -205,3 +205,17 @@ document.addEventListener('click', function (e) {
 
 /* 상단 오늘 날짜: 보는 날짜(한국 시간)로 항상 맞춘다 */
 (function(){try{var e=document.querySelector('.today');if(!e)return;var p=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());e.textContent=p}catch(_){}})();
+
+/* drafts2245: 메뉴 밀기 안내, 지역 목록으로 고르기 */
+(function(){var g=document.querySelector('.gnb'),w=g&&g.querySelector('.wrap');if(!w)return;
+if(w.scrollWidth>w.clientWidth+4){g.classList.add('swipe');w.setAttribute('aria-label','분야 메뉴, 옆으로 밀어 더 보기');w.addEventListener('scroll',function f(){if(w.scrollLeft>8){g.classList.remove('swipe');w.removeEventListener('scroll',f)}},{passive:true})}})();
+(function(){var idx=document.querySelector('.rindex'),map=idx&&idx.parentNode.querySelector('.sa-map');if(!map)return;
+var boxes=[].slice.call(idx.querySelectorAll('.rbox'));
+boxes.forEach(function(b){var p=b.querySelector('.rareas');if(!p)return;[].slice.call(p.children).sort(function(x,y){return x.textContent.localeCompare(y.textContent,'ko')}).forEach(function(a){if(!a.querySelector('b'))a.classList.add('zero');p.appendChild(a)})});
+function btn(t,fn){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b}
+var mode=document.createElement('div'),tabs=document.createElement('div');mode.className=tabs.className='rgpick';
+function press(row,i){[].forEach.call(row.children,function(c,j){c.setAttribute('aria-pressed',i===j)})}
+var city=0;function show(list){press(mode,list?1:0);map.hidden=list;tabs.hidden=!list;idx.classList.toggle('pick',list);boxes.forEach(function(b,i){b.hidden=list&&i!==city})}
+mode.appendChild(btn('지도로 보기',function(){show(false)}));mode.appendChild(btn('목록으로 고르기',function(){show(true)}));
+boxes.forEach(function(b,i){tabs.appendChild(btn(b.querySelector('h2').textContent,function(){city=i;press(tabs,i);show(true)}))});
+map.parentNode.insertBefore(mode,map);map.parentNode.insertBefore(tabs,map);press(tabs,0);show(window.matchMedia('(max-width:700px)').matches)})();

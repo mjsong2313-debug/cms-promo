@@ -136,3 +136,10 @@ html[data-logo="4"] .logo img{height:76px}
 .gnb .menubtn:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 :root[data-theme=dark] .drawer{background:#0f1218;color:#e8eaee}
 .drawer .dhead strong{font-weight:800;letter-spacing:-.03em}
+
+/* drafts2245 */
+.herocol{display:flex;flex-direction:column;min-width:0}.herohead{margin:0 0 8px;font-size:17px}.herocol .herolist{flex:1}
+.herolist .n{width:auto;height:auto;border-radius:0;background:none!important;color:var(--fg)!important;font-size:16px;font-weight:900;min-width:14px}
+.gnb.swipe::after{content:"옆으로 밀기 ›";position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;padding:0 8px 0 34px;font-size:11px;color:var(--mute);background:linear-gradient(90deg,transparent,var(--bg,#fff) 40%);pointer-events:none}
+.rgpick{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.rgpick button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}.rgpick button[aria-pressed=true]{font-weight:800;border-color:var(--accent);color:var(--accent)}
+.rindex.pick{display:block}.rindex.pick .rareas{display:flex;flex-wrap:wrap;gap:8px}.rindex.pick .rareas a{border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin:0}.rindex.pick .rareas a.zero{opacity:.45}
