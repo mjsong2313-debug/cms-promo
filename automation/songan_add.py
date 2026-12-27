@@ -84,3 +84,7 @@ for a in items:
 # 첫 화면(메인·섹션 대표 기사·지역뉴스·날짜)을 최신 기사로 다시 채운다
 import subprocess, sys
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'songan_front.py'), D], check=True)
+
+# 템플릿(38번, 오피니언)의 메뉴 표시가 따라오지 않게 섹션에 맞춰 고친다
+import subprocess, sys as _s, pathlib as _p
+subprocess.run([_s.executable, str(_p.Path(__file__).with_name('songan_nav_fix.py')), _s.argv[1]], check=True)

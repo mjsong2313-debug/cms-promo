@@ -202,3 +202,6 @@ document.addEventListener('click', function (e) {
     nav.appendChild(ol); body.parentNode.insertBefore(nav, body);
   })();
 })();
+
+/* 상단 오늘 날짜: 보는 날짜(한국 시간)로 항상 맞춘다 */
+(function(){try{var e=document.querySelector('.today');if(!e)return;var p=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());e.textContent=p}catch(_){}})();
