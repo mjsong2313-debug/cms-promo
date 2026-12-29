@@ -31,7 +31,9 @@ TEXT_PINS={
  'jejuwinter':('JEJU IN\nWINTER\n7 TRAPS','Dec 2026 - Feb 2027\nHallasan, ferries, car'),
  'gyeongju':('GYEONGJU\nKTX: 10 KM\nFROM TOWN','7 first-timer traps\nBus, free temples, tombs'),
  'gwanghwamunmarket':('SEOUL\nWINTER\nMARKET','Gwanghwamun, ends Jan 10\nOpens 5:30 PM daily'),
- 'nopo':('6 SEOUL\nNOPO SINCE\n1904','Closed days and hours\nto check before you go')}
+ 'nopo':('6 SEOUL\nNOPO SINCE\n1904','Closed days and hours\nto check before you go'),
+ 'koreagrandsale':('KOREA\nGRAND SALE\n2027','Dec 23 - Feb 13 (53 days)\nCoupons, tax refund tips'),
+ 'culinarywars':('CULINARY\nCLASS WARS\nSEASON 3','Premieres Jan 5, 2027\n6 booking mistakes to avoid')}
 FB=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',s)
 for k,(title,sub) in TEXT_PINS.items():
     im=Image.new('RGB',(1000,1500),(15,27,56)); d=ImageDraw.Draw(im)
