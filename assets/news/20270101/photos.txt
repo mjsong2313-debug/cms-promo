@@ -1,0 +1,8 @@
+ic_dome https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612311337222170
+ic_snow https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612311710553900
+ic_dust https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612290828377890
+ic_deodam https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612301700020020
+ic_tax https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612280732401000
+ic_aerial https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612280733330420
+ic_waste https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612271554576640
+ic_bridge https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612291314189010
