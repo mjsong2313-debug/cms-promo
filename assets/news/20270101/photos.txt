@@ -22,3 +22,5 @@ fab http://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000157/2_7월21일
 care http://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000157/3_10월28일_오후_서울대_시흥캠퍼스_미래모빌리티동에서_열린_경기도_피지컬_AI_대전환_선포식_기술시연.jpg
 gg_rail http://gnews.gg.go.kr/OP_UPDATA/UP_DATA/_NAMO_FILE/images/000157/4_7월_20일_오후_성남시_판교역_동편_정류소_인근에서_추미애_경기도지사가_경기편하G버스_확대_관련_기자회견을_하고_있다_1.jpg
 ic_kdi https://www.incheon.go.kr/comm/dmsFileDownload?attachFileSeq=FILE_000000001717355&attachFileDetailSeq=0
+ic_water https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612171513014020
+ic_hack https://www.incheon.go.kr/comm/getImage?srvcId=ReportData&upperNo=jpg&fileNo=FILE_202612211807240380
